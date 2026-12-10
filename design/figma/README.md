@@ -1,6 +1,9 @@
 Live prototype (claude.ai, private until shared): https://claude.ai/artifact/FHzZ4GPbCQuAbFctEJe7hR
 
 **Figma file (editable screens + clickable prototype):** https://www.figma.com/design/JGCrZwqOZfiGPSFu2nQZQ8
+**FigJam user flows:** https://www.figma.com/board/3v3UC9nx6IVEbLEcHwqBiJ
+
+The Figma file has: "Screens + Prototype" (28 screens, 81 hotspots on buttons, tab bar and back arrows, Trip auto-advances to Alarm after 4 s) and "Design System" (Light/Dark colour variables, size/radius variables, 13 text styles, components: Button with 4 variants, Search field, Stop row, Chip, Settings row, Switch, Tab bar, Alarm banner).
 
 
 # StopWake in Figma
