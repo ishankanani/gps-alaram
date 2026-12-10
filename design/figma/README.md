@@ -153,3 +153,8 @@ Tip for the 25 % "UI quality & consistency" criterion: after the import, every c
 ### Phase 1 (done): core flow built from components
 Page **"Core flow (components)"**: Map → Stop sheet → Trip → Alarm → Arrived, made only from Design System instances with colours bound to variables and text using the text styles. Prototype: tap a stop or chip → Start alarm → (4 s) Alarm → I'm awake → Done.
 New components: 16 icons, Status bar, Pill, Segmented control, Line badge, Stat tile, Info card, Sheet handle, Map canvas, Button variants Accent / Outline / Outline danger.
+
+### Phase 2 (done): all 28 screens from components
+Page **"App (components)"** now holds every screen in 4 rows (core flow; onboarding, search & dialogs; Saved/Activity/Account; Settings & info), all built from Design System instances. 66 tap links + 15 back arrows; prototype starts: "Full app tour", "Core flow", "Account & settings".
+New components: Top bar, Large title, Section header, List row (9 trailing variants, icon swap), Text field, Stop avatar, Tab bar (4 active states), Illustration, +24 icons.
+The old imported drawings moved to the page "Archive: imported screens".
