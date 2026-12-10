@@ -1,5 +1,8 @@
 Live prototype (claude.ai, private until shared): https://claude.ai/artifact/FHzZ4GPbCQuAbFctEJe7hR
 
+**Figma file (editable screens + clickable prototype):** https://www.figma.com/design/JGCrZwqOZfiGPSFu2nQZQ8
+
+
 # StopWake in Figma
 
 What is here:
