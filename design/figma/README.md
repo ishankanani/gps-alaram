@@ -149,3 +149,7 @@ Make these Figma components (with variants) from the imported layers, then repla
 | Avatar | guest icon / initials | `Avatar.tsx` | `primarySoft` |
 
 Tip for the 25 % "UI quality & consistency" criterion: after the import, every colour, text style, radius and spacing in the screens should be a variable or style from `tokens.json`, and every repeated element an instance of one of the components above.
+
+### Phase 1 (done): core flow built from components
+Page **"Core flow (components)"**: Map → Stop sheet → Trip → Alarm → Arrived, made only from Design System instances with colours bound to variables and text using the text styles. Prototype: tap a stop or chip → Start alarm → (4 s) Alarm → I'm awake → Done.
+New components: 16 icons, Status bar, Pill, Segmented control, Line badge, Stat tile, Info card, Sheet handle, Map canvas, Button variants Accent / Outline / Outline danger.
