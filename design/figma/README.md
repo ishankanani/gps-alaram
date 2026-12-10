@@ -158,3 +158,10 @@ New components: 16 icons, Status bar, Pill, Segmented control, Line badge, Stat 
 Page **"App (components)"** now holds every screen in 4 rows (core flow; onboarding, search & dialogs; Saved/Activity/Account; Settings & info), all built from Design System instances. 66 tap links + 15 back arrows; prototype starts: "Full app tour", "Core flow", "Account & settings".
 New components: Top bar, Large title, Section header, List row (9 trailing variants, icon swap), Text field, Stop avatar, Tab bar (4 active states), Illustration, +24 icons.
 The old imported drawings moved to the page "Archive: imported screens".
+
+### Phase 3 (done): polish, dark mode, handoff
+- Dark mode: the 5 core screens again in dark (row 5 on "App (components)"), colours rebound to "Color · Dark", dark map art; prototype start "Core flow · Dark mode".
+- States: Button Default/Pressed/Disabled ×7 kinds, Switch On/Off, Text field Default/Focus/Error, Mini segmented (2/3 options, used on Settings).
+- Onboarding hero and trip-route illustrations redrawn as editable vectors bound to variables (map tiles stay images).
+- Page "Cover, Notes & Archive": cover frame, design notes (principles, spacing, tap targets, WCAG contrast table computed from the variables: all pairs pass AA in light and dark), motion and prototype guide, plus the first imported draft.
+- Starter plan limits: 1 variable mode (so Light/Dark are two collections) and 3 pages.
