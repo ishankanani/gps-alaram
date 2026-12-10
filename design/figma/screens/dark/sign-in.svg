@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><clipPath id="c1"><rect x="0" y="96" width="390" height="748"/></clipPath><style>text{font-family:Inter,sans-serif}</style></defs><g id="sign-in"><rect width="390" height="844" fill="rgb(11, 15, 22)"/>
+<g data-name="scr"><rect x="0" y="0" width="390" height="844" rx="0" fill="rgb(11, 15, 22)"/></g>
+<text x="24.0" y="25.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(237, 241, 247)" xml:space="preserve">8:15</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="301.125" y="12" width="16" height="16" fill="none" stroke="rgb(237, 241, 247)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(237, 241, 247)"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"></path><circle cx="12" cy="19" r="1" fill="rgb(237, 241, 247)"></circle></svg>
+<text x="323.1" y="24.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(237, 241, 247)" xml:space="preserve">LTE</text>
+<svg viewBox="0 0 24 24" x="350" y="12" width="16" height="16" fill="none" stroke="rgb(237, 241, 247)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(237, 241, 247)"><rect x="7" y="4" width="10" height="17" rx="2" fill="rgb(237, 241, 247)" stroke="none"></rect></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="16" y="56" width="24" height="24" fill="none" stroke="rgb(237, 241, 247)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(237, 241, 247)"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
+<g clip-path="url(#c1)"><text x="16.0" y="128.9" font-family="Inter" font-size="26" font-weight="700" letter-spacing="-0.5" fill="rgb(237, 241, 247)" xml:space="preserve">Sign in</text></g>
+<g clip-path="url(#c1)"><text x="16.0" y="156.9" font-family="Inter" font-size="15" font-weight="400" letter-spacing="-0.1" fill="rgb(168, 179, 195)" xml:space="preserve">Get your plan back on this phone.</text></g>
+<g clip-path="url(#c1)"><text x="16.0" y="199.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(168, 179, 195)" xml:space="preserve">Email</text></g>
+<g clip-path="url(#c1)"><g data-name="input"><rect x="16.5" y="209.5" width="357" height="51" rx="11.5" fill="rgb(19, 25, 36)" stroke="rgb(107, 119, 138)" stroke-width="1"/></g></g>
+<g clip-path="url(#c1)"><text x="30" y="240.6" font-family="Inter" font-size="16" font-weight="400" fill="rgb(117, 117, 117)">you@example.com</text></g>
+<g clip-path="url(#c1)"><text x="16.0" y="286.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(168, 179, 195)" xml:space="preserve">Password</text></g>
+<g clip-path="url(#c1)"><g data-name="input"><rect x="16.5" y="296.5" width="357" height="51" rx="11.5" fill="rgb(19, 25, 36)" stroke="rgb(107, 119, 138)" stroke-width="1"/></g></g>
+<g clip-path="url(#c1)"><text x="30" y="327.6" font-family="Inter" font-size="16" font-weight="400" fill="rgb(117, 117, 117)">Your password</text></g>
+<g clip-path="url(#c1)"><g data-name="btn"><rect x="16" y="372" width="358" height="56" rx="12" fill="rgb(142, 148, 255)"/></g></g>
+<g clip-path="url(#c1)"><text x="169.5" y="405.8" font-family="Inter" font-size="16" font-weight="600" letter-spacing="-0.2" fill="rgb(11, 15, 22)" xml:space="preserve">Sign in</text></g>
+<g clip-path="url(#c1)"><text x="93.8" y="469.8" font-family="Inter" font-size="16" font-weight="600" fill="rgb(142, 148, 255)" xml:space="preserve">Create an account instead</text></g></g></svg>

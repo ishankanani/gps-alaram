@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StopWake Prototype</title>
+<meta name="description" content="Clickable prototype of StopWake, a GPS alarm that wakes you before your stop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (generated from src/ui/tokens.ts + colors.ts) ===== */
+:root{
+  --bg:#F4F6F9;--surface1:#FFFFFF;--surface2:#FFFFFF;--surface3:#FFFFFF;--fill:#EDF0F4;--fillPressed:#E2E6EC;
+  --segmentThumb:#FFFFFF;--inverseSurface:#1B2433;--onInverse:#F1F4F8;--scrim:rgba(11,15,22,0.48);
+  --text:#0E1726;--textSecondary:#4D5B70;--textTertiary:#646F82;--textDisabled:#A3ADBB;--onColor:#FFFFFF;
+  --border:#E3E7ED;--borderStrong:#C5CCD6;--fieldBorder:#7A8597;--focus:#4146D8;
+  --primary:#4146D8;--primaryPressed:#3539C2;--onPrimary:#FFFFFF;--primarySoft:#E9EAFE;--onPrimarySoft:#2F33B8;
+  --accent:#FFB020;--onAccent:#2A1B00;--accentSoft:#FFF3D6;--accentInk:#8A5300;
+  --success:#16803C;--successSoft:#E7F5EC;--onSuccessSoft:#0F5F2C;
+  --warning:#C2410C;--warningSoft:#FFEFE5;--onWarningSoft:#8F2F08;
+  --danger:#C8261A;--onDanger:#FFFFFF;--dangerSoft:#FDECEA;--onDangerSoft:#A3231A;
+  --pressed:rgba(14,23,38,0.06);--shadow:rgba(14,23,38,0.14);--overlayBorder:transparent;--starOn:#8A5300;--accentEdge:#8A5300;
+  --inkOnAccent:#0E1726;--onInk:#FFFFFF;--switchThumb:#FFFFFF;
+  /* map */
+  --mLand:#F2F3F5;--mLanduse:#ECEEF1;--mPark:#DCEBD8;--mWater:#C4DCF4;--mBuilding:#E2E5EA;--mRoad:#FFFFFF;--mCasing:#D9DDE3;
+  --mRail:#9AA2AE;--mLabel:#27303F;--mLabelMinor:#556070;--mLabelRoad:#6B7480;--mHalo:#FFFFFF;--mStopStroke:#FFFFFF;
+  --mZoneFill:rgba(255,176,32,0.16);--mZoneLine:#B87400;--mAhead:#646F82;
+  /* transport (identical in both schemes) */
+  --kTrain:#E3001B;--kSbahn:#00854A;--kUbahn:#1565C0;--kTram:#C9480A;--kBus:#8E24AA;--kRE:#9E1B32;--kPlace:#4146D8;
+  /* alarm screen */
+  --alarmBg:#111A2C;--alarmText:#FFFFFF;--alarmSub:#C9D2E0;--alarmTrack:#525C6A;
+  /* page chrome */
+  --page:#E4E8EE;--pageText:#1B2433;--panel:#FFFFFF;--bezel:#0E1726;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0F16;--surface1:#131924;--surface2:#1A2130;--surface3:#222A3A;--fill:#222A39;--fillPressed:#2B3445;
+    --segmentThumb:#313B4D;--inverseSurface:#E6EAF0;--onInverse:#121826;--scrim:rgba(0,0,0,0.60);
+    --text:#EDF1F7;--textSecondary:#A8B3C3;--textTertiary:#8C97A9;--textDisabled:#566274;--onColor:#FFFFFF;
+    --border:#283141;--borderStrong:#3A4558;--fieldBorder:#6B778A;--focus:#8E94FF;
+    --primary:#8E94FF;--primaryPressed:#7C83F5;--onPrimary:#0B0F16;--primarySoft:#262C5C;--onPrimarySoft:#C9CCFF;
+    --accent:#FFB547;--onAccent:#2A1B00;--accentSoft:#3A2C0C;--accentInk:#FFC56B;
+    --success:#5BD38A;--successSoft:#12301F;--onSuccessSoft:#8FE5B0;
+    --warning:#FF9A57;--warningSoft:#3D2112;--onWarningSoft:#FFC9A3;
+    --danger:#FF6B5E;--onDanger:#0B0F16;--dangerSoft:#3B1614;--onDangerSoft:#FFB4AB;
+    --pressed:rgba(237,241,247,0.08);--shadow:rgba(0,0,0,0.5);--overlayBorder:rgba(255,255,255,0.08);--starOn:#FFB547;--accentEdge:#FFB547;
+    --mLand:#121821;--mLanduse:#151C26;--mPark:#15251D;--mWater:#0D2136;--mBuilding:#1B2230;--mRoad:#222A36;--mCasing:#0F141C;
+    --mRail:#4A5466;--mLabel:#D6DCE5;--mLabelMinor:#A3AEBD;--mLabelRoad:#8A95A5;--mHalo:#0E131A;--mStopStroke:#E8ECF2;
+    --mZoneFill:rgba(255,181,71,0.20);--mZoneLine:#FFB547;--mAhead:#8C97A9;
+    --alarmBg:#0B0F16;--page:#05070B;--pageText:#EDF1F7;--panel:#131924;--bezel:#2B3445;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0F16;--surface1:#131924;--surface2:#1A2130;--surface3:#222A3A;--fill:#222A39;--fillPressed:#2B3445;
+  --segmentThumb:#313B4D;--inverseSurface:#E6EAF0;--onInverse:#121826;--scrim:rgba(0,0,0,0.60);
+  --text:#EDF1F7;--textSecondary:#A8B3C3;--textTertiary:#8C97A9;--textDisabled:#566274;--onColor:#FFFFFF;
+  --border:#283141;--borderStrong:#3A4558;--fieldBorder:#6B778A;--focus:#8E94FF;
+  --primary:#8E94FF;--primaryPressed:#7C83F5;--onPrimary:#0B0F16;--primarySoft:#262C5C;--onPrimarySoft:#C9CCFF;
+  --accent:#FFB547;--onAccent:#2A1B00;--accentSoft:#3A2C0C;--accentInk:#FFC56B;
+  --success:#5BD38A;--successSoft:#12301F;--onSuccessSoft:#8FE5B0;
+  --warning:#FF9A57;--warningSoft:#3D2112;--onWarningSoft:#FFC9A3;
+  --danger:#FF6B5E;--onDanger:#0B0F16;--dangerSoft:#3B1614;--onDangerSoft:#FFB4AB;
+  --pressed:rgba(237,241,247,0.08);--shadow:rgba(0,0,0,0.5);--overlayBorder:rgba(255,255,255,0.08);--starOn:#FFB547;--accentEdge:#FFB547;
+  --mLand:#121821;--mLanduse:#151C26;--mPark:#15251D;--mWater:#0D2136;--mBuilding:#1B2230;--mRoad:#222A36;--mCasing:#0F141C;
+  --mRail:#4A5466;--mLabel:#D6DCE5;--mLabelMinor:#A3AEBD;--mLabelRoad:#8A95A5;--mHalo:#0E131A;--mStopStroke:#E8ECF2;
+  --mZoneFill:rgba(255,181,71,0.20);--mZoneLine:#FFB547;--mAhead:#8C97A9;
+  --alarmBg:#0B0F16;--page:#05070B;--pageText:#EDF1F7;--panel:#131924;--bezel:#2B3445;
+}
+
+/* ===== Page chrome ===== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--pageText);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:24px;padding:24px 16px;flex-wrap:wrap}
+.panel{background:var(--panel);border-radius:16px;padding:16px;width:260px;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;max-width:100%;font-size:13px;line-height:18px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.panel h2{font-size:15px;margin:0 0 8px;font-weight:700}
+.panel h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--textTertiary);margin:14px 0 6px;font-weight:600}
+.panel a{display:block;color:var(--pageText);text-decoration:none;padding:5px 8px;border-radius:8px}
+.panel a:hover{background:var(--pressed)}
+.panel a.on{background:var(--primarySoft);color:var(--onPrimarySoft);font-weight:600}
+.panel .flow{font-weight:600}
+.panel .flow small{display:block;font-weight:400;color:var(--textTertiary)}
+.tgl{display:flex;background:var(--fill);border-radius:10px;padding:3px;gap:3px}
+.tgl button{flex:1;padding:6px 0;border-radius:8px;font-size:12px;font-weight:600;color:var(--textSecondary)}
+.tgl button.on{background:var(--segmentThumb);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.panel p{margin:6px 0;color:var(--textSecondary)}
+.phone-wrap{flex:none;position:relative}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);color:var(--text);
+  border-radius:44px;outline:10px solid var(--bezel);margin:10px;box-shadow:0 24px 60px rgba(0,0,0,.25);isolation:isolate}
+.fab-flows{display:none}
+@media (max-width:600px){
+  .stage{padding:0;display:block}
+  .phone-wrap{zoom:1!important;width:100%}
+  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;outline:0;margin:0;box-shadow:none}
+  .panel{display:none;position:fixed;z-index:50;left:16px;right:16px;top:56px;width:auto;max-height:calc(100vh - 80px);overflow:auto;
+    box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  body.menu-open .panel.flows-panel{display:block}
+  .fab-flows{display:block;position:fixed;z-index:60;top:8px;right:16px;background:var(--inverseSurface);color:var(--onInverse);
+    font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px}
+}
+/* bare = ?frame=0 (Figma import) */
+body.bare{background:var(--bg);min-height:0}
+body.bare .stage{padding:0;display:block}
+body.bare .panel,body.bare .fab-flows{display:none!important}
+body.bare .phone-wrap{zoom:1!important}
+body.bare .phone{width:390px;height:844px;border-radius:0;outline:0;margin:0;box-shadow:none}
+body.bare *{animation:none!important;transition:none!important}
+
+/* ===== App type scale ===== */
+.display{font-size:32px;line-height:38px;font-weight:700;letter-spacing:-0.7px}
+.titleL{font-size:26px;line-height:32px;font-weight:700;letter-spacing:-0.5px}
+.titleM{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.3px}
+.titleS{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-0.2px}
+.bodyL{font-size:16px;line-height:22px;font-weight:400;letter-spacing:-0.2px}
+.bodyM{font-size:15px;line-height:20px;font-weight:400;letter-spacing:-0.1px}
+.bodyS{font-size:13px;line-height:18px;font-weight:400}
+.labelL{font-size:16px;line-height:20px;font-weight:600;letter-spacing:-0.2px}
+.labelM{font-size:14px;line-height:18px;font-weight:600;letter-spacing:-0.1px}
+.labelS{font-size:12px;line-height:16px;font-weight:600}
+.numXL{font-size:44px;line-height:48px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.numL{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.6px;font-variant-numeric:tabular-nums}
+.numM{font-size:20px;line-height:24px;font-weight:600;letter-spacing:-0.3px;font-variant-numeric:tabular-nums}
+.c2{color:var(--textSecondary)}.c3{color:var(--textTertiary)}.cp{color:var(--primary)}.cd{color:var(--danger)}
+.m0{margin:0}
+
+/* ===== Screen scaffolding ===== */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.scr.enter-fwd{animation:inR .28s cubic-bezier(.2,0,0,1)}
+.scr.enter-back{animation:inL .28s cubic-bezier(.2,0,0,1)}
+.scr.enter-fade{animation:fade .2s ease-out}
+.scr.enter-up{animation:inUp .28s cubic-bezier(.2,0,0,1)}
+@keyframes inR{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes inUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.status{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:600;
+  position:relative;z-index:5;color:var(--text)}
+.status .si{display:flex;gap:6px;align-items:center}
+.status.over{position:absolute;top:0;left:0;right:0}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 24px}
+.content::-webkit-scrollbar{width:0}
+.topbar{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px}
+.topbar .t{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.3px;flex:1}
+.iconbtn{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--text);flex:none}
+.iconbtn:hover{background:var(--pressed)}
+.large{padding:8px 0 16px}
+.footer{flex:none;padding:12px 16px 20px;display:flex;flex-direction:column;gap:8px;background:var(--bg);border-top:1px solid var(--border)}
+.footer.plain{border-top:0}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.i.s20{width:20px;height:20px}svg.i.s16{width:16px;height:16px}svg.i.s32{width:32px;height:32px}svg.i.s48{width:48px;height:48px}
+
+/* Button */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;width:100%;
+  transition:background .12s, transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.L{height:56px;font-size:16px;letter-spacing:-0.2px}
+.btn.M{height:48px;font-size:16px}
+.btn.S{height:36px;font-size:14px;border-radius:8px;width:auto;padding:0 12px}
+.btn.primary{background:var(--primary);color:var(--onPrimary)}
+.btn.primary:hover{background:var(--primaryPressed)}
+.btn.tonal{background:var(--primarySoft);color:var(--onPrimarySoft)}
+.btn.outline{border:1.5px solid var(--borderStrong);color:var(--text)}
+.btn.danger-outline{border:1.5px solid var(--borderStrong);color:var(--danger)}
+.btn.danger{background:var(--danger);color:var(--onDanger)}
+.btn.ghost{color:var(--primary)}
+.btn[disabled]{background:var(--fill);color:var(--textDisabled);cursor:default}
+
+/* Section / ListItem */
+.sh{font-size:14px;line-height:18px;font-weight:600;color:var(--textSecondary);padding:20px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.sec{background:var(--surface1);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:12px 16px;min-height:56px;position:relative;width:100%;text-align:left;color:var(--text)}
+button.row:hover,a.row:hover{background:var(--pressed)}
+.row + .row::before{content:"";position:absolute;top:0;left:56px;right:0;height:1px;background:var(--border)}
+.row.noicon + .row.noicon::before{left:16px}
+.row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .t1{font-size:16px;line-height:22px;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t2{font-size:14px;line-height:18px;color:var(--textSecondary);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row .tr{color:var(--textSecondary);font-size:15px;display:flex;align-items:center;gap:4px;flex:none}
+.row .lead{color:var(--textSecondary);width:24px;display:flex;justify-content:center}
+.chev{color:var(--textTertiary)}
+.stack > .row::before{display:none}
+
+/* KindIcon / ModeBadge */
+.kind{width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.kind.L{width:48px;height:48px}
+.mb{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 5px;border-radius:4px;color:#fff;
+  font-size:12px;line-height:16px;font-weight:700}
+.mb.circle{width:18px;padding:0;border-radius:999px}
+.mb.lg{height:22px;padding:0 6px;font-size:14px;border-radius:5px}
+.mb.lg.circle{width:22px;padding:0;border-radius:999px}
+.mbs{display:flex;gap:6px;align-items:center}
+
+/* Chip / Badge */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips::-webkit-scrollbar{height:0}
+.chip{height:36px;padding:0 16px;border-radius:999px;background:var(--fill);color:var(--text);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;flex:none;transition:background .2s,color .2s}
+.chip.sel{background:var(--primary);color:var(--onPrimary)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.ok{background:var(--successSoft);color:var(--onSuccessSoft)}
+.badge.warn{background:var(--warningSoft);color:var(--onWarningSoft)}
+.badge.pri{background:var(--primarySoft);color:var(--onPrimarySoft)}
+.badge.acc{background:var(--accentSoft);color:var(--accentInk)}
+.dot{width:8px;height:8px;border-radius:999px;background:currentColor}
+
+/* Segmented */
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;height:44px;gap:2px}
+.seg button{flex:1;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:var(--textSecondary)}
+.seg button.on{background:var(--segmentThumb);color:var(--text);border:1px solid var(--fieldBorder)}
+
+/* Sheet */
+.mapbox{position:absolute;inset:0;background:var(--mLand)}
+.mapbox svg.map{width:100%;height:100%;display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface2);border-radius:24px 24px 0 0;
+  box-shadow:0 -4px 24px var(--shadow);border-top:1px solid var(--overlayBorder);display:flex;flex-direction:column;z-index:3}
+.grab{height:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.grab i{width:36px;height:4px;border-radius:2px;background:var(--borderStrong)}
+.sheet .sc{overflow-y:auto;padding:0 16px 16px}
+.search{height:48px;border-radius:12px;background:var(--fill);display:flex;align-items:center;gap:12px;padding:0 14px;
+  color:var(--textSecondary);font-size:16px;width:100%;text-align:left}
+.search input{border:0;outline:0;background:none;flex:1;font-size:16px;color:var(--text);min-width:0}
+.mapctl{position:absolute;width:48px;height:48px;border-radius:999px;background:var(--surface2);display:flex;align-items:center;
+  justify-content:center;box-shadow:0 3px 10px var(--shadow);color:var(--primary);z-index:2;border:1px solid var(--overlayBorder)}
+.mapctl.sm{width:36px;height:36px;color:var(--textSecondary)}
+
+/* TabBar */
+.tabbar{height:72px;flex:none;display:flex;background:var(--surface2);border-top:1px solid var(--border);position:relative;z-index:4}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--textSecondary);font-size:12px;font-weight:500}
+.tab .ind{width:56px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--text);font-weight:700}
+.tab.on .ind{background:var(--primarySoft);color:var(--onPrimarySoft)}
+
+/* StatTile / Card / Banner */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tile{background:var(--surface1);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.tile .tl{display:flex;justify-content:space-between;color:var(--textSecondary);font-size:14px;font-weight:600}
+.tile .unit{font-size:16px;font-weight:400;color:var(--textSecondary);margin-left:4px;letter-spacing:0}
+.card{background:var(--surface1);border-radius:16px;padding:16px}
+.banner{border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;background:var(--fill)}
+.banner.info{background:var(--primarySoft);color:var(--onPrimarySoft)}
+.prog{height:6px;border-radius:4px;background:var(--fill);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .3s}
+.prog.ok i{background:var(--success)}
+
+/* Switch */
+.sw{width:52px;height:32px;border-radius:999px;background:var(--fill);border:2px solid var(--fieldBorder);position:relative;flex:none;transition:background .2s}
+.sw i{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:999px;background:var(--fieldBorder);transition:left .2s}
+.sw.on{background:var(--primary);border-color:var(--primary)}
+.sw.on i{left:24px;background:var(--switchThumb)}
+/* radio */
+.radio{width:22px;height:22px;border-radius:999px;border:2px solid var(--fieldBorder);flex:none;display:flex;align-items:center;justify-content:center}
+.radio.on{border-color:var(--primary)}
+.radio.on::after{content:"";width:10px;height:10px;border-radius:999px;background:var(--primary)}
+
+/* TextField */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600;color:var(--textSecondary)}
+.field input{height:52px;border-radius:12px;border:1.5px solid var(--fieldBorder);background:var(--surface1);padding:0 14px;font-size:16px;outline:0}
+.field input:focus{border-color:var(--focus);border-width:2px}
+
+/* Dialog */
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;animation:fade .2s}
+.dialog{background:var(--surface3);border-radius:24px;padding:24px;width:100%;max-width:340px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.dialog .acts .btn{width:auto;padding:0 16px}
+
+/* Destination card on trip */
+.dest{position:absolute;top:48px;left:16px;right:16px;background:var(--surface2);border-radius:16px;padding:14px 16px;display:flex;
+  align-items:center;gap:14px;box-shadow:0 3px 10px var(--shadow);z-index:3;border:1px solid var(--overlayBorder)}
+
+/* Prototype-only control */
+.proto{border:1.5px dashed var(--primary);color:var(--primary);border-radius:999px;height:36px;padding:0 14px;display:inline-flex;align-items:center;
+  gap:6px;font-size:13px;font-weight:600;background:var(--surface2)}
+
+/* Alarm */
+.scr.alarm{background:var(--alarmBg);color:var(--alarmText)}
+.scr.alarm .status{color:#fff}
+.ring{position:relative;width:200px;height:200px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.ring .p{position:absolute;inset:0;border-radius:999px;background:rgba(255,176,32,.18);animation:pulse 1.6s ease-out infinite}
+.ring .p.b{animation-delay:.8s}
+.ring .c{width:112px;height:112px;border-radius:999px;background:var(--accent);color:#2A1B00;display:flex;align-items:center;justify-content:center;position:relative}
+@keyframes pulse{from{transform:scale(.55);opacity:1}to{transform:scale(1.1);opacity:0}}
+.shake{animation:shake .5s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px) rotate(-1deg)}40%{transform:translateX(3px) rotate(1deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.btn.awake{background:var(--accent);color:#2A1B00;height:64px;border-radius:999px;font-size:18px}
+.btn.snooze{border:1.5px solid #6B778A;color:#fff;height:56px;border-radius:999px}
+
+.hidden{display:none!important}
+.spacer{height:16px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.hr{height:1px;background:var(--border)}
+.illus{border-radius:24px;background:var(--primarySoft);height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dots{display:flex;gap:8px;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--borderStrong)}
+.dots i.on{width:24px;background:var(--primary)}
+.avatar{width:56px;height:56px;border-radius:999px;background:var(--primarySoft);color:var(--onPrimarySoft);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+.fadein{animation:fade .2s}
+.toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--inverseSurface);color:var(--onInverse);border-radius:12px;padding:14px 16px;
+  font-size:14px;z-index:30;animation:inUp .2s;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<button class="fab-flows" id="fab" type="button">Flows</button>
+<div class="stage">
+  <aside class="panel flows-panel" id="flows">
+    <h2>StopWake prototype</h2>
+    <p>Click inside the phone. Each screen also opens directly via <code>#/screen-id</code>; add <code>?frame=0</code> for a bare 390×844 frame (Figma import).</p>
+    <h3>Flows</h3>
+    <a class="flow" href="#/onboarding-1">1 · First launch<small>Onboarding → permissions → Get ready → Map</small></a>
+    <a class="flow" href="#/map">2 · Set an alarm<small>Map → search → München Hbf → Start alarm</small></a>
+    <a class="flow" href="#/trip">3 · Trip → alarm → arrived<small>Live trip → skip ahead → Wake up! → You made it</small></a>
+    <a class="flow" href="#/saved">4 · Saved favourites<small>List, edit, empty state</small></a>
+    <a class="flow" href="#/activity">5 · Activity<small>Month stats, trips, trip detail</small></a>
+    <a class="flow" href="#/settings">6 · Settings<small>Units, language, appearance, alarm defaults…</small></a>
+    <a class="flow" href="#/account">7 · Account<small>Guest card, sign in, create account</small></a>
+    <h3>All screens</h3>
+    <div id="screenlist"></div>
+  </aside>
+  <div class="phone-wrap" id="pw"><div class="phone" id="phone"></div></div>
+  <aside class="panel" id="side">
+    <h2>View</h2>
+    <h3>Theme</h3>
+    <div class="tgl" id="themeTgl"><button data-theme-set="light" type="button">Light</button><button data-theme-set="dark" type="button">Dark</button><button data-theme-set="system" type="button">System</button></div>
+    <h3>Prototype state</h3>
+    <div class="tgl" id="savedTgl"><button data-saved-set="full" type="button">Saved: list</button><button data-saved-set="empty" type="button">Saved: empty</button></div>
+    <p style="margin-top:12px"><button class="btn S outline" id="reset" type="button" style="width:100%">Reset prototype</button></p>
+    <h3>Current screen</h3>
+    <p id="cur" style="font-family:ui-monospace,monospace;color:var(--pageText)"></p>
+    <h3>Notes</h3>
+    <p>Static SVG maps, sample data. Colours, type, radii and spacing come from <code>src/ui/tokens.ts</code>. Copy from <code>src/i18n/en</code>.</p>
+  </aside>
+</div>
+<script>
+(function(){
+'use strict';
+/* ---------- icons ---------- */
+var P = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  starF:'<path fill="currentColor" d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  back:'<path d="M20 12H5M11 5l-7 7 7 7"/>',
+  chevR:'<path d="M9 5l7 7-7 7"/>', chevL:'<path d="M15 5l-7 7 7 7"/>', chevD:'<path d="M5 9l7 7 7-7"/>',
+  map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  history:'<circle cx="14" cy="12" r="7"/><path d="M14 8v4l3 2"/><path d="M3 8v8"/><circle cx="4.5" cy="12" r=".8" fill="currentColor"/>',
+  user:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2 3.4-3 5.5-3s4 1 5.5 3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  bellRing:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4M3 7c.5-1.5 1.3-2.8 2.5-3.8M21 7c-.5-1.5-1.3-2.8-2.5-3.8"/>',
+  train:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2"/><circle cx="9" cy="13.5" r=".9" fill="currentColor"/><circle cx="15" cy="13.5" r=".9" fill="currentColor"/>',
+  bus:'<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor"/>',
+  tram:'<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 3h6M12 3v3M6 12h12M9 21l-1 1M15 21l1 1"/>',
+  pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  stop:'<circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  checkC:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff"/>',
+  flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  target:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
+  translate:'<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.5 3-2.5 6-6 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+  ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.01"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  alarm:'<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4L3 6M19 4l2 2"/>',
+  vibrate:'<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M20 8v8M2 10v4M22 10v4"/>',
+  volume:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/>',
+  soundvib:'<path d="M3 9h3l4-3v12l-4-3H3z"/><path d="M14 9a4 4 0 010 6"/><rect x="17" y="6" width="5" height="12" rx="1.5"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  drag:'<path d="M5 9h14M5 15h14"/>',
+  more:'<circle cx="12" cy="5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 000-6H9a3 3 0 010-6h7"/>',
+  battery:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M10 10v4"/>',
+  phoneLock:'<rect x="6" y="2" width="12" height="20" rx="2"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 014 0V11"/>',
+  wifi:'<path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', star4:'<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+  sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'
+};
+function ic(n,cls){return '<svg class="i '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||'')+'</svg>';}
+
+/* ---------- data ---------- */
+var KC = {train:'var(--kTrain)',sbahn:'var(--kSbahn)',ubahn:'var(--kUbahn)',tram:'var(--kTram)',bus:'var(--kBus)',place:'var(--kPlace)'};
+var KI = {train:'train',sbahn:'train',ubahn:'train',tram:'tram',bus:'bus',place:'pin'};
+var BC = {ICE:'var(--kTrain)',IC:'var(--kTrain)',RE:'var(--kRE)',S:'var(--kSbahn)',U:'var(--kUbahn)',Tram:'var(--kTram)',Bus:'var(--kBus)'};
+function kind(k,L){return '<span class="kind'+(L?' L':'')+'" style="background:'+KC[k]+'">'+ic(KI[k],L?'':'s20')+'</span>';}
+function mb(b,lg){return '<span class="mb'+(lg?' lg':'')+(b==='S'?' circle':'')+'" style="background:'+BC[b]+'">'+b+'</span>';}
+function mbs(a,lg){return '<span class="mbs">'+a.map(function(b){return mb(b,lg);}).join('')+'</span>';}
+var STOPS = [
+  {id:'hbf',name:'München Hbf',kind:'train',badges:['ICE','IC','RE','S'],sub:'Train station',dist:'1.4 km'},
+  {id:'hbfu',name:'Hauptbahnhof',kind:'ubahn',badges:['U','S','Tram','Bus'],sub:'München',dist:'1.3 km'},
+  {id:'hbfn',name:'München Hbf Nord',kind:'tram',badges:['Tram'],sub:'München',dist:'1.5 km'},
+  {id:'hbfs',name:'München Hbf Gl.27-36',kind:'train',badges:['RE'],sub:'München',dist:'1.6 km'},
+  {id:'karl',name:'Karlsplatz (Stachus)',kind:'sbahn',badges:['S','U','Tram'],sub:'München',dist:'750 m'},
+  {id:'mar',name:'Marienplatz',kind:'sbahn',badges:['S','U'],sub:'München',dist:'120 m'},
+  {id:'odeon',name:'Odeonsplatz',kind:'ubahn',badges:['U','Bus'],sub:'München',dist:'450 m'},
+  {id:'sendl',name:'Sendlinger Tor',kind:'ubahn',badges:['U','Tram'],sub:'München',dist:'800 m'},
+  {id:'isar',name:'Isartor',kind:'sbahn',badges:['S','Tram'],sub:'München',dist:'400 m'},
+  {id:'pasing',name:'München-Pasing',kind:'train',badges:['IC','RE','S'],sub:'Train station',dist:'7.9 km'}
+];
+function stop(id){for(var i=0;i<STOPS.length;i++)if(STOPS[i].id===id)return STOPS[i];return STOPS[0];}
+var LANGS=[['cs','Čeština'],['da','Dansk'],['de','Deutsch'],['en','English'],['es','Español'],['fr','Français'],['it','Italiano'],['nl','Nederlands'],['nb','Norsk'],['pl','Polski'],['pt','Português'],['fi','Suomi'],['sv','Svenska'],['tr','Türkçe'],['ar','العربية'],['hi','हिन्दी'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
+var LANG_EN={cs:'Czech',da:'Danish',de:'German',en:'English',es:'Spanish',fr:'French',it:'Italian',nl:'Dutch',nb:'Norwegian',pl:'Polish',pt:'Portuguese',fi:'Finnish',sv:'Swedish',tr:'Turkish',ar:'Arabic',hi:'Hindi',ja:'Japanese',ko:'Korean',zh:'Chinese (Simplified)'};
+var STYLES={sv:['Sound + vibration','Rings and vibrates.','soundvib'],vib:['Vibrate only','Silent, with a strong repeating vibration. Keep the phone in your hand or pocket.','vibrate'],snd:['Sound only','Rings without vibrating.','volume']};
+var STRENGTHS={gentle:['Gentle','Starts quiet and builds up.'],normal:['Normal','Starts medium and builds up to loud.'],heavy:['Heavy sleeper','Full volume within seconds, strong vibration and a flashing light.']};
+
+function freshState(){return {
+  dest:'hbf', wakeBy:'time', minutes:2, meters:500, wakeStyle:'sv', strength:'normal', fav:false, optionsOpen:false,
+  query:'', setup:{location:false,services:true,notifications:false,fullscreen:false,exact:true,battery:false},
+  savedEmpty:false, savedEdit:false, favs:['hbf','mar','karl','sendl'], feedback:null, units:'km', lang:'en', appearance:'system',
+  activityFilter:'all', user:null, toast:null, savedArrived:false
+};}
+var S = freshState();
+
+/* ---------- maps (static SVG) ---------- */
+function label(x,y,t,cls,anchor){
+  var a=anchor||'middle';
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="'+(cls||'ml')+'" paint-order="stroke" stroke="var(--mHalo)" stroke-width="3" stroke-linejoin="round">'+t+'</text>';
+}
+function cityMap(opt){
+  opt=opt||{};
+  var s='<svg class="map" viewBox="'+(opt.vb||'0 0 390 640')+'" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<style>.ml{font:600 11px Inter,sans-serif;fill:var(--mLabel)}.mr{font:500 9.5px Inter,sans-serif;fill:var(--mLabelRoad)}.mm{font:700 12px Inter,sans-serif;fill:var(--mLabel)}.mc{font:500 18px Inter,sans-serif;fill:var(--mLabelMinor)}</style>'+
+  '<rect width="390" height="640" fill="var(--mLand)"/>'+
+  // landuse blocks
+  '<g fill="var(--mBuilding)">'+
+  [[20,60,70,50],[110,40,60,60],[190,70,50,40],[260,50,40,60],[30,380,60,50],[120,360,50,60],[210,380,60,40],[290,400,40,50],[150,480,70,50],[40,520,60,60],[250,500,60,60],[110,180,40,30],[190,150,40,40],[280,150,30,30],[110,250,50,30],[210,240,40,40]].map(function(b){return '<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="3"/>';}).join('')+'</g>'+
+  // park + river
+  '<path d="M300 0 H390 V200 C360 190 330 160 310 120 Z" fill="var(--mPark)"/>'+
+  '<path d="M70 560 h80 v60 h-80z" fill="var(--mPark)" opacity=".9"/>'+
+  '<path d="M372 0 C350 120 380 200 352 300 C330 380 360 480 340 640 L368 640 C384 480 356 380 376 300 C396 200 376 120 392 0Z" fill="var(--mWater)"/>'+
+  // rail fan west of Hbf
+  '<g stroke="var(--mRail)" stroke-width="1.2" fill="none">'+
+  '<path d="M-10 270 L80 285"/><path d="M-10 280 L80 292"/><path d="M-10 290 L80 299"/><path d="M-10 300 L80 306"/><path d="M-10 310 L80 313"/><path d="M-10 320 L80 320"/></g>'+
+  // streets
+  '<g stroke="var(--mCasing)" stroke-width="12" fill="none" stroke-linecap="round">'+
+  '<path d="M0 230 L390 250"/><path d="M0 345 L390 360"/><path d="M150 0 L170 640"/><path d="M250 0 L240 640"/><path d="M60 640 L300 120"/></g>'+
+  '<g stroke="var(--mRoad)" stroke-width="10" fill="none" stroke-linecap="round">'+
+  '<path d="M0 230 L390 250"/><path d="M0 345 L390 360"/><path d="M150 0 L170 640"/><path d="M250 0 L240 640"/><path d="M60 640 L300 120"/></g>'+
+  '<g stroke="var(--mRoad)" stroke-width="5" fill="none">'+
+  '<path d="M0 130 L390 150"/><path d="M0 450 L390 470"/><path d="M90 0 L100 640"/><path d="M320 0 L320 640"/><path d="M0 560 L340 520"/></g>'+
+  label(40,225,'Arnulfstraße','mr','start')+label(300,244,'Maximilianstraße','mr')+label(30,340,'Bayerstraße','mr','start')+label(155,620,'Lindwurmstraße','mr','start');
+  // transit line: S-Bahn Stammstrecke
+  s+='<path d="M75 305 L160 312 L240 318 L330 324" stroke="var(--kSbahn)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>';
+  s+='<path d="M246 200 L240 318 L200 430" stroke="var(--kUbahn)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>';
+  if(opt.trip){
+    s+='<circle cx="75" cy="305" r="64" fill="var(--mZoneFill)" stroke="var(--mZoneLine)" stroke-width="2"/>';
+    s+='<path d="M75 305 L160 312 L230 317" stroke="var(--mAhead)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none" opacity=".8"/>';
+    s+='<path d="M330 324 L240 318" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>';
+  }
+  var stops=[[75,305,'München Hbf','var(--kTrain)',8,'mm'],[160,312,'Karlsplatz','var(--kSbahn)',6,'ml'],[240,318,'Marienplatz','var(--kSbahn)',6,'ml'],[246,200,'Odeonsplatz','var(--kUbahn)',5,'ml'],[200,430,'Sendlinger Tor','var(--kUbahn)',5,'ml'],[330,324,'Isartor','var(--kSbahn)',5,'ml'],[120,170,'Königsplatz','var(--kUbahn)',4,'ml'],[60,470,'Theresienwiese','var(--kUbahn)',4,'ml']];
+  stops.forEach(function(p){
+    if((opt.trip||opt.pin)&&p[2]==='München Hbf')return;
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[4]+'" fill="'+p[3]+'" stroke="var(--mStopStroke)" stroke-width="2"/>'+label(p[0],p[1]-p[4]-5,p[2],p[5]);
+  });
+  if(opt.trip||opt.pin){
+    s+='<g transform="translate(75 305)"><path d="M0 0 C-4 -10 -16 -18 -16 -30 A16 16 0 0 1 16 -30 C16 -18 4 -10 0 0Z" fill="var(--kTrain)" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-30" r="9" fill="#fff"/><rect x="-5" y="-36" width="10" height="10" rx="2" fill="var(--kTrain)"/></g>';
+    if(opt.pin) s+=label(75,325,'München Hbf','mm');
+  }
+  if(opt.trip){
+    s+='<circle cx="232" cy="317" r="13" fill="var(--primary)" stroke="#fff" stroke-width="3"/><path d="M226 317 l10 -5 -3 5 3 5z" fill="#fff"/>';
+    s+=label(300,420,'München','mc');
+  } else if(!opt.pin){
+    s+='<circle cx="240" cy="318" r="22" fill="var(--primary)" opacity=".15"/><circle cx="240" cy="318" r="9" fill="var(--primary)" stroke="#fff" stroke-width="3"/>';
+  }
+  return s+'</svg>';
+}
+function europeMap(){
+  var cities=[['Hamburg',196,140],['Berlin',232,160],['Köln',160,196],['Frankfurt',178,214],['München',206,262],['Wien',258,268],['Zürich',168,284],['Paris',112,240],['Amsterdam',150,160],['Brussels',138,192],['London',92,178],['Dublin',42,160],['København',214,100],['Oslo',206,40],['Stockholm',262,48],['Helsinki',318,30],['Praha',238,214],['Luxembourg',150,224]];
+  var s='<svg class="map" viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><style>.ml{font:600 11px Inter,sans-serif;fill:var(--mLabel)}</style>'+
+  '<rect width="390" height="640" fill="var(--mWater)"/>'+
+  '<path d="M60 380 C40 330 70 300 90 280 C80 250 70 230 100 210 C120 200 120 170 140 150 C160 140 180 130 190 110 C200 80 230 90 240 120 C260 110 300 120 340 110 C380 100 400 140 400 160 L400 420 C360 440 330 400 300 420 C280 440 260 470 250 440 C240 400 210 380 200 330 C190 300 170 310 160 330 C140 360 110 360 100 400 C90 430 70 420 60 380Z" fill="var(--mLand)"/>'+
+  '<path d="M180 90 C170 60 190 20 230 0 L300 0 C290 30 270 60 250 70 C230 80 210 100 200 100Z" fill="var(--mLand)"/>'+
+  '<path d="M300 0 L390 0 L390 100 C350 90 320 60 300 30Z" fill="var(--mLand)"/>'+
+  '<path d="M70 150 C60 170 80 200 100 200 C112 186 108 160 96 146 C88 140 76 140 70 150Z" fill="var(--mLand)"/>'+
+  '<path d="M30 150 C20 160 30 180 50 178 C58 166 52 148 40 146Z" fill="var(--mLand)"/>'+
+  '<path d="M140 150 L250 150 L260 280 L150 290Z" fill="var(--primarySoft)" opacity=".5"/>';
+  for(var i=0;i<220;i++){var x=(i*53)%260+90, y=(i*97)%300+60; if(x>140&&x<260&&y>140&&y<290) s+='<circle cx="'+x+'" cy="'+y+'" r="1.6" fill="var(--mRail)"/>';}
+  cities.forEach(function(c){var big=c[0]==='München'||c[0]==='Berlin';s+='<circle cx="'+c[1]+'" cy="'+c[2]+'" r="'+(big?6:4)+'" fill="'+(c[0]==='München'?'var(--kTrain)':'var(--textTertiary)')+'" stroke="var(--mStopStroke)" stroke-width="1.5"/>'+label(c[1],c[2]-9,c[0]);});
+  return s+'</svg>';
+}
+function sketch(){ // trip detail route sketch
+  return '<svg viewBox="0 0 358 200" width="100%" height="200" style="display:block;border-radius:16px;background:var(--mLand)" xmlns="http://www.w3.org/2000/svg">'+
+  '<circle cx="90" cy="110" r="46" fill="var(--mZoneFill)" stroke="var(--mZoneLine)" stroke-width="2"/>'+
+  '<polyline points="300,60 270,70 240,82 210,90 180,96 150,104 120,108 92,110" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<circle cx="300" cy="60" r="6" fill="var(--surface1)" stroke="var(--primary)" stroke-width="3"/>'+
+  '<circle cx="90" cy="110" r="8" fill="var(--kTrain)" stroke="#fff" stroke-width="2"/>'+
+  '<circle cx="128" cy="107" r="5" fill="var(--accent)" stroke="var(--accentEdge)" stroke-width="2"/></svg>';
+}
+
+/* ---------- shared pieces ---------- */
+function status(over){return '<div class="status'+(over?' over':'')+'"><span>8:15</span><span class="si">'+ic('wifi','s16')+'<span style="font-size:12px">LTE</span><svg class="i s16" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="17" rx="2" fill="currentColor" stroke="none"/></svg></span></div>';}
+function topbar(title,backTo,trail){return '<div class="topbar"><button class="iconbtn" data-back="'+(backTo||'')+'" aria-label="Back">'+ic('back')+'</button><div class="t">'+(title||'')+'</div>'+(trail||'')+'</div>';}
+function tabbar(on){
+  var t=[['map','Map','map'],['saved','Saved','star'],['activity','Activity','history'],['account','Account','user']];
+  return '<nav class="tabbar">'+t.map(function(x){return '<button class="tab'+(on===x[0]?' on':'')+'" data-tab="'+x[0]+'"><span class="ind">'+ic(x[2])+'</span>'+x[1]+'</button>';}).join('')+'</nav>';
+}
+function stopRow(st,right,go){return '<button class="row" data-go="'+(go||'stop')+'" data-dest="'+st.id+'">'+kind(st.kind)+'<span class="tx"><span class="t1">'+st.name+'</span><span class="t2">'+mbs(st.badges)+'<span>'+st.sub+'</span></span></span>'+(right?'<span class="tr" style="font-weight:600;color:var(--text)">'+right+'</span>':'')+'</button>';}
+function sw(on,act){return '<span class="sw'+(on?' on':'')+'" data-act="'+act+'" role="switch" aria-checked="'+on+'"><i></i></span>';}
+function ruleText(){return S.wakeBy==='time'?'Rings about '+S.minutes+' min before you arrive':'Rings '+S.meters+' m before you reach it';}
+function toastHtml(){if(!S.toast)return '';var t=S.toast;S.toast=null;return '<div class="toast" role="status">'+t+'</div>';}
+
+/* ---------- screens ---------- */
+var SCREENS = {};
+function def(id,title,group,fn,opt){SCREENS[id]=Object.assign({id:id,title:title,group:group,render:fn},opt||{});}
+
+def('onboarding-1','Onboarding 1','First launch',function(){
+  return status()+'<div class="content" style="display:flex;flex-direction:column;padding-top:8px">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button class="chip" data-go="language">'+ic('translate','s20')+'English</button><button class="btn ghost S" data-go="permissions">Skip</button></div>'+
+  '<div class="illus"><svg viewBox="0 0 320 300" width="320" height="300" xmlns="http://www.w3.org/2000/svg">'+
+   '<path d="M40 140 H250" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>'+
+   [[40,'U','var(--kUbahn)'],[90,'S','var(--kSbahn)'],[150,'Tram','var(--kTram)'],[205,'U','var(--kUbahn)']].map(function(p){var w=p[1]==='Tram'?34:16;return '<circle cx="'+p[0]+'" cy="140" r="6" fill="#fff" stroke="var(--primary)" stroke-width="3"/><rect x="'+(p[0]-w/2)+'" y="106" width="'+w+'" height="16" rx="'+(p[1]==='S'?8:3)+'" fill="'+p[2]+'"/><text x="'+p[0]+'" y="118" text-anchor="middle" font-family="Inter" font-weight="700" font-size="11" fill="#fff">'+p[1]+'</text>';}).join('')+
+   '<circle cx="262" cy="140" r="30" fill="var(--mZoneFill)" stroke="var(--mZoneLine)" stroke-width="2"/>'+
+   '<g transform="translate(262 140)"><path d="M0 0 C-4 -10 -16 -18 -16 -30 A16 16 0 0 1 16 -30 C16 -18 4 -10 0 0Z" fill="var(--kTrain)" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-30" r="8" fill="#fff"/></g>'+
+   '<rect x="30" y="190" width="260" height="44" rx="14" fill="var(--accent)"/><circle cx="54" cy="212" r="12" fill="var(--kTrain)" stroke="#fff" stroke-width="2"/>'+
+   '<text x="74" y="217" font-family="Inter" font-weight="600" font-size="13" fill="#2A1B00">Wake up! München…</text>'+
+   '<rect x="200" y="198" width="82" height="28" rx="8" fill="#0E1726"/><text x="241" y="216" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="#fff">Open alarm</text></svg></div>'+
+  '<h1 class="display" style="margin:24px 0 8px">Never miss your stop</h1>'+
+  '<p class="bodyL c2 m0">Fall asleep on the train or bus. StopWake wakes you just before you arrive.</p>'+
+  '<div style="flex:1"></div><div class="dots" style="margin:16px 0"><i class="on"></i><i></i></div></div>'+
+  '<div class="footer plain"><button class="btn L primary" data-go="onboarding-2">Continue</button></div>';
+});
+def('onboarding-2','Onboarding 2','First launch',function(){
+  return status()+'<div class="content" style="display:flex;flex-direction:column;padding-top:8px">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button class="iconbtn" data-back="onboarding-1" aria-label="Back">'+ic('back')+'</button><button class="btn ghost S" data-go="permissions">Skip</button></div>'+
+  '<div class="illus" style="padding:24px"><div class="card" style="width:100%;box-shadow:0 6px 20px var(--shadow)">'+
+   '<div style="display:flex;gap:12px;align-items:center">'+kind('train',true)+'<div><div class="titleS">München Hbf</div><div class="bodyS c2">Train station</div></div></div>'+
+   '<div class="labelM c2" style="margin:16px 0 8px">Wake me</div><div class="seg"><button class="on">'+ic('clock','s20')+'Time</button><button>'+ic('ruler','s20')+'Distance</button></div>'+
+   '<div class="chips" style="margin-top:12px"><span class="chip">1 min</span><span class="chip sel">2 min</span><span class="chip">3 min</span><span class="chip">5 min</span></div>'+
+   '<div class="badge acc" style="margin-top:14px">'+ic('bellRing','s16')+'Rings in silent mode</div></div></div>'+
+  '<h1 class="display" style="margin:24px 0 8px">Pick a stop. Choose when.</h1>'+
+  '<p class="bodyL c2 m0">Wake 2 minutes or 300 metres before you arrive. It rings even on silent, and works offline.</p>'+
+  '<div style="flex:1"></div><div class="dots" style="margin:16px 0"><i></i><i class="on"></i></div></div>'+
+  '<div class="footer plain"><button class="btn L primary" data-go="permissions">Set up StopWake</button></div>';
+});
+def('permissions','Permissions priming','First launch',function(){
+  var rows=[['pin','Precise location','To know how far you are from your stop.'],['bellRing','Notifications','To show your trip and ring the alarm.'],['phoneLock','Alarm over the lock screen','So the alarm can fill the screen when your phone is locked.']];
+  return status()+topbar('','onboarding-2')+'<div class="content">'+
+  '<h1 class="titleL" style="margin:8px 0 8px">Three things StopWake needs</h1><p class="bodyM c2" style="margin:0 0 24px">Only used while a trip is running. StopWake never tracks you in the background.</p>'+
+  '<div class="sec">'+rows.map(function(r){return '<div class="row" style="align-items:flex-start"><span class="lead cp">'+ic(r[0])+'</span><span class="tx"><span class="t1" style="font-weight:600">'+r[1]+'</span><span class="t2" style="white-space:normal">'+r[2]+'</span></span></div>';}).join('')+'</div>'+
+  '<p class="bodyS c3" style="margin:12px 16px">You can change this any time in Settings.</p></div>'+
+  '<div class="footer plain"><button class="btn L primary" data-go="setup">Allow access</button><button class="btn M ghost" data-go="map">Not now</button></div>';
+});
+var SETUP_ITEMS=[['location','Precise location','setup',true,'To know how far you are from your stop. Only used while a trip is running.','Allow'],['services','Location turned on','',true,'Your phone’s location setting is off.','Turn on'],['notifications','Notifications','',true,'The trip shows a notification while it runs, and the alarm rings through one.','Allow'],['fullscreen','Alarm over the lock screen','',false,'Lets the alarm fill the screen when your phone is locked.','Allow'],['exact','Alarms and reminders','',false,'Keeps the backup alarm on time while the phone sleeps.','Allow'],['battery','No battery restrictions','',false,'Stops the battery saver from closing StopWake in the middle of a trip.','Open settings']];
+def('setup','Get ready (checklist)','First launch',function(){
+  var done=0,reqDone=true; SETUP_ITEMS.forEach(function(it){if(S.setup[it[0]])done++;else if(it[3])reqDone=false;});
+  var all=done===SETUP_ITEMS.length;
+  var head= all?['Ready to wake you','Everything is in place, also with your phone locked.','ok']:
+    reqDone?[(6-done)+' thing'+(6-done>1?'s':'')+' to improve','The required items are done. The recommended ones make the alarm even more reliable.','pri']:
+    ['Things to fix','Allow the required items so the alarm can ring.','warn'];
+  function item(it){var on=S.setup[it[0]];
+    return '<div class="row" style="align-items:flex-start"><span class="lead" style="color:'+(on?'var(--success)':'var(--textTertiary)')+'">'+(on?ic('checkC'):'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>')+'</span>'+
+    '<span class="tx"><span class="t1">'+it[1]+'</span><span class="t2" style="white-space:normal">'+(on?(it[0]==='services'?'On':'Allowed'):it[4])+'</span></span>'+
+    (on?'':'<button class="btn S tonal" data-act="allow:'+it[0]+'">'+it[5]+'</button>')+'</div>';}
+  return status()+topbar('Get ready','permissions')+'<div class="content">'+
+  '<div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="color:var(--'+(all?'success':reqDone?'primary':'warning')+')">'+ic(all?'checkC':'shield','s32')+'</span><div class="titleS">'+head[0]+'</div></div>'+
+  '<p class="bodyM c2">'+head[1]+'</p><div class="prog'+(all?' ok':'')+'"><i style="width:'+(done/6*100)+'%"></i></div><p class="bodyS c3 m0" style="margin-top:8px">'+done+' of 6 done</p></div>'+
+  '<div class="sh">Required</div><div class="sec">'+SETUP_ITEMS.slice(0,3).map(item).join('')+'</div>'+
+  '<p class="bodyS c3" style="margin:8px 16px">Only while a trip is running. Your location stays on this phone.</p>'+
+  '<div class="sh">Recommended</div><div class="sec">'+SETUP_ITEMS.slice(3).map(item).join('')+
+  '<div class="row"><span class="lead">'+ic('volume')+'</span><span class="tx"><span class="t1">Test the alarm</span><span class="t2">Plays your alarm for 5 seconds</span></span><button class="btn S outline" data-act="toast:Playing test alarm…">Play</button></div></div>'+
+  '</div><div class="footer">'+(reqDone?'':'<p class="bodyS c3 m0" style="text-align:center">Allow the required items to continue.</p>')+
+  '<button class="btn L primary" data-go="map" data-replace="1" '+(reqDone?'':'disabled')+'>Continue</button><button class="btn M ghost" data-go="map" data-replace="1">Not now</button></div>'+toastHtml();
+});
+
+/* Map + sheet states */
+function mapShell(sheet,opt){
+  opt=opt||{};
+  return '<div class="mapbox" style="bottom:auto;height:'+(opt.mapH||772)+'px">'+(opt.europe?europeMap():cityMap({pin:opt.pin,vb:opt.vb}))+'</div>'+status(true)+
+  (opt.noCtl?'':'<button class="mapctl sm" style="left:16px;bottom:'+(opt.ctlBottom||300)+'px" data-go="about" aria-label="Map info">'+ic('info','s20')+'</button>'+
+  '<button class="mapctl" style="right:16px;bottom:'+(opt.ctlBottom||300)+'px" data-go="'+(opt.europe?'map':'map-europe')+'" aria-label="My location">'+ic('target')+'</button>')+
+  '<div class="sheet" style="'+(opt.sheetStyle||'')+'"><div class="grab"><i></i></div>'+sheet+'</div>';
+}
+def('map','Map (browse)','Set an alarm',function(){
+  var favs=S.favs.slice(0,3).map(stop);
+  var sheet='<div class="sc"><button class="search" data-go="search">'+ic('search')+'Where are you going?</button>'+
+  (favs.length?'<div class="sh" style="padding:16px 0 8px"><span class="titleS" style="color:var(--text)">Favourites</span><button class="labelM cp" data-tab="saved">See all</button></div><div class="chips">'+favs.map(function(f){return '<button class="chip" data-go="stop" data-dest="'+f.id+'">'+ic('starF','s16')+f.name+'</button>';}).join('')+'</div>':'')+
+  '<div class="sh" style="padding:16px 0 4px"><span class="titleS" style="color:var(--text)">Nearby stops</span><span class="bodyS c3">Within 1.5 km</span></div>'+
+  '<div style="margin:0 -16px">'+stopRow(stop('mar'),'120 m')+stopRow(stop('isar'),'400 m')+stopRow(stop('odeon'),'450 m')+'</div>'+
+  '<div class="sh" style="padding:16px 0 4px"><span class="titleS" style="color:var(--text)">Recent</span></div>'+
+  '<div style="margin:0 -16px">'+stopRow(stop('hbf'),'1.4 km')+stopRow(stop('pasing'),'7.9 km')+'</div></div>';
+  return '<div style="flex:1;position:relative">'+mapShell(sheet,{ctlBottom:420,sheetStyle:'height:400px',mapH:400,vb:'0 130 390 400'})+'</div>'+tabbar('map')+toastHtml();
+},{tab:'map'});
+def('map-europe','Map (Europe overview)','Set an alarm',function(){
+  var sheet='<div class="sc"><button class="search" data-go="search">'+ic('search')+'Where are you going?</button>'+
+  '<div class="banner" style="margin-top:12px">'+ic('info','s20')+'<div><div class="labelM">Zoom in to see stops</div><div class="bodyS c2">Germany and 16 more countries. Download more in Settings › Countries.</div></div></div></div>';
+  return '<div style="flex:1;position:relative">'+mapShell(sheet,{europe:true,ctlBottom:200,sheetStyle:'height:180px'})+'</div>'+tabbar('map');
+},{tab:'map'});
+def('search','Search','Set an alarm',function(){
+  var q=S.query.trim().toLowerCase();
+  var res=STOPS.filter(function(s){return !q||s.name.toLowerCase().indexOf(q)>=0||(q.length>2&&'münchen hbf hauptbahnhof'.indexOf(q)>=0&&s.id.indexOf('hbf')===0);});
+  var list=q?('<div class="sh" style="padding:16px 0 4px">Stations and stops</div><div style="margin:0 -16px" id="results">'+(res.length?res.map(function(s){return stopRow(s,s.dist);}).join(''):'<p class="bodyM c2" style="padding:16px">No stops found for “'+S.query+'”.</p>')+'</div>'+
+    '<div class="sh" style="padding:16px 0 4px">Addresses and places</div><div style="margin:0 -16px"><button class="row" data-go="stop" data-dest="hbf">'+kind('place')+'<span class="tx"><span class="t1">Bahnhofplatz 1</span><span class="t2">80335 München</span></span></button></div>')
+   :('<div class="sh" style="padding:16px 0 4px">Recent</div><div style="margin:0 -16px">'+stopRow(stop('hbf'),'1.4 km')+stopRow(stop('karl'),'750 m')+stopRow(stop('pasing'),'7.9 km')+'</div>'+
+    '<div class="sh" style="padding:16px 0 8px">Try</div><div class="chips"><button class="chip" data-act="type:München Hbf">München Hbf</button><button class="chip" data-act="type:Marienplatz">Marienplatz</button><button class="chip" data-act="type:Karlsplatz">Karlsplatz</button></div>');
+  var sheet='<div style="display:flex;gap:8px;align-items:center;padding:0 16px 0 8px"><button class="iconbtn" data-back="map" aria-label="Back">'+ic('back')+'</button>'+
+   '<label class="search" style="flex:1">'+ic('search')+'<input id="q" type="search" placeholder="Station, stop or address" value="'+S.query.replace(/"/g,'&quot;')+'" autocomplete="off"></label></div><div class="sc">'+list+'</div>';
+  return '<div style="flex:1;position:relative">'+mapShell(sheet,{noCtl:true,sheetStyle:'top:48px;border-radius:24px 24px 0 0'})+'</div>';
+},{after:function(){var q=document.getElementById('q');if(q&&!document.body.classList.contains('bare')){q.focus();var v=q.value;q.value='';q.value=v;}}});
+def('stop','Stop sheet','Set an alarm',function(){
+  var st=stop(S.dest);
+  var mins=[1,2,3,5,10,15], dists=[200,300,500,800,1000];
+  var opts=S.optionsOpen?('<div class="stack fadein" style="margin-top:8px">'+
+    '<div class="labelM c2">Alarm</div><div class="seg"><button class="on">When I arrive</button><button>When I leave</button></div>'+
+    '<div class="labelM c2" style="margin-top:4px">How to wake you</div><div class="sec" style="background:var(--fill)">'+
+    Object.keys(STYLES).map(function(k){var v=STYLES[k];return '<button class="row" data-act="style:'+k+'"><span class="lead">'+ic(v[2])+'</span><span class="tx"><span class="t1">'+v[0]+'</span><span class="t2" style="white-space:normal">'+v[1]+'</span></span><span class="radio'+(S.wakeStyle===k?' on':'')+'"></span></button>';}).join('')+'</div>'+
+    '<div class="labelM c2" style="margin-top:4px">Volume</div><div class="chips">'+Object.keys(STRENGTHS).map(function(k){return '<button class="chip'+(S.strength===k?' sel':'')+'" data-act="strength:'+k+'">'+STRENGTHS[k][0]+(k==='heavy'?' <span class="badge acc" style="height:18px;padding:0 6px">Pro</span>':'')+'</button>';}).join('')+'</div>'+
+    '<button class="row noicon" style="padding:8px 0" data-go="stop-demo"><span class="tx"><span class="t1 cp" style="font-weight:600">Try a demo ride</span><span class="t2" style="white-space:normal">Simulates the ride to this stop in under a minute.</span></span></button></div>'):'';
+  var sheet='<div class="sc" style="flex:1">'+
+   '<div style="display:flex;gap:16px;align-items:center">'+kind(st.kind,true)+'<div style="flex:1;min-width:0"><div class="titleM" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+st.name+'</div><div class="bodyM c2">'+st.sub+' · '+st.dist+' away</div></div>'+
+   '<button class="iconbtn" data-act="fav" aria-label="Save to favourites" style="color:'+(S.fav?'var(--starOn)':'var(--text)')+'">'+ic(S.fav?'starF':'star')+'</button><button class="iconbtn" data-back="map" aria-label="Close">'+ic('x')+'</button></div>'+
+   '<div style="margin:12px 0 16px">'+mbs(st.badges,true)+'</div>'+
+   '<div class="labelM c2" style="margin-bottom:8px">Wake me</div>'+
+   '<div class="seg"><button class="'+(S.wakeBy==='time'?'on':'')+'" data-act="by:time">'+ic('clock','s20')+'Time</button><button class="'+(S.wakeBy==='distance'?'on':'')+'" data-act="by:distance">'+ic('ruler','s20')+'Distance</button></div>'+
+   '<div class="chips" style="margin-top:12px">'+(S.wakeBy==='time'?mins.map(function(m){return '<button class="chip'+(S.minutes===m?' sel':'')+'" data-act="min:'+m+'">'+m+' min</button>';}):dists.map(function(m){return '<button class="chip'+(S.meters===m?' sel':'')+'" data-act="m:'+m+'">'+(m>=1000?(m/1000)+' km':m+' m')+'</button>';})).join('')+'</div>'+
+   '<div style="display:flex;gap:10px;align-items:center;margin:14px 0 4px" class="bodyL">'+'<span class="cp">'+ic('bellRing')+'</span>'+ruleText()+'</div>'+
+   '<button class="row noicon" style="padding:12px 0;min-height:48px" data-act="options"><span class="tx"><span class="titleS">Alarm options</span></span><span class="tr">'+STYLES[S.wakeStyle][0]+' · '+STRENGTHS[S.strength][0]+' '+ic(S.optionsOpen?'chevD':'chevR','s20')+'</span></button>'+opts+'</div>'+
+   '<div class="footer" style="background:var(--surface2)"><button class="btn L primary" data-go="trip" data-replace="1">'+ic('alarm')+'Start alarm</button></div>';
+  return '<div style="flex:1;position:relative">'+mapShell(sheet,{pin:true,noCtl:true,mapH:330,vb:'0 160 390 330',sheetStyle:'top:'+(S.optionsOpen?'90px':'300px')})+'</div>'+toastHtml();
+});
+def('stop-demo','Demo ride info','Set an alarm',function(){
+  return SCREENS.stop.render()+'<div class="scrim"><div class="dialog"><div class="titleM">Try a demo ride</div><p class="bodyM c2">Simulates the ride to this stop in under a minute, so you can see and hear the alarm before a real trip.</p><div class="acts"><button class="btn M ghost" data-back="stop">Cancel</button><button class="btn M primary" data-go="trip" data-replace="1">Start demo</button></div></div></div>';
+});
+def('trip','Live trip','Trip',function(){
+  var st=stop(S.dest);
+  return '<div style="flex:1;position:relative">'+
+  '<div class="mapbox" style="bottom:auto;height:420px">'+cityMap({trip:true,vb:'0 110 390 420'})+'</div>'+status(true)+
+  '<div class="dest">'+kind(st.kind,true)+'<div style="flex:1"><div class="labelM c2">On the way to</div><div class="titleM">'+st.name+'</div></div>'+ic('chevD')+'</div>'+
+  '<button class="mapctl sm" style="left:16px;top:360px" data-go="about" aria-label="Map info">'+ic('info','s20')+'</button>'+
+  '<div class="sheet" style="top:400px"><div class="sc" style="padding-top:20px;flex:1">'+
+   '<span class="badge ok"><span class="dot"></span>GPS good · ±5 m</span>'+
+   '<div style="display:flex;margin-top:16px"><div style="flex:1"><div class="labelM c2">Arrives</div><div class="numXL">6 min</div><div class="bodyM c2">at 8:21 AM</div></div>'+
+   '<div style="flex:1"><div class="labelM c2">Distance</div><div class="numL" style="margin-top:6px">1.3 km</div></div></div>'+
+   '<div style="display:flex;align-items:center;gap:8px;margin:16px 0" aria-label="Trip progress"><div class="prog" style="flex:1"><i style="width:22%"></i></div><span style="width:16px;height:16px;border-radius:99px;background:var(--accent);border:2px solid var(--accentEdge)"></span></div>'+
+   '<div class="banner">'+'<span class="cp">'+ic('bellRing')+'</span><div><div class="bodyL">'+ruleText()+'</div><div class="bodyM c2">Rings at about 8:19 AM · '+STRENGTHS[S.strength][0]+' · '+STYLES[S.wakeStyle][0]+'</div></div></div>'+
+   '<div style="display:flex;gap:12px;align-items:center;margin:14px 0" class="bodyM c2">'+ic('lock','s20')+'You can lock your phone. It rings even on silent.</div>'+
+   '<div style="text-align:center;margin-bottom:12px"><button class="proto" data-go="alarm" data-replace="1">'+ic('sparkle','s16')+'Prototype: skip ahead 4 min</button></div>'+
+   '<button class="btn L danger-outline" data-go="trip-end">'+ic('stop')+'End trip</button></div></div></div>';
+});
+def('trip-end','End trip dialog','Trip',function(){
+  return SCREENS.trip.render()+'<div class="scrim"><div class="dialog" role="alertdialog"><div class="titleM">End this trip?</div><p class="bodyM c2">The alarm won’t ring.</p><div class="acts"><button class="btn M ghost" data-back="trip">Keep going</button><button class="btn M danger" data-go="map" data-replace="1">End trip</button></div></div></div>';
+});
+def('alarm','Alarm ringing','Trip',function(){
+  var st=stop(S.dest);
+  return status()+'<div class="content shake" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 24px 0">'+
+  '<div style="height:24px"></div><div class="ring"><span class="p"></span><span class="p b"></span><span class="c">'+ic('bellRing','s48')+'</span></div>'+
+  '<h1 style="font-size:44px;line-height:50px;font-weight:700;letter-spacing:-1px;margin:24px 0 4px">Wake up!</h1>'+
+  '<div style="font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.6px">'+st.name+'</div>'+
+  '<p class="bodyL" style="color:var(--alarmSub);margin:12px 0 0">About 2 min to '+st.name+'.</p>'+
+  '<div style="margin-top:16px;display:inline-flex;gap:8px;align-items:center;color:var(--alarmSub)" class="bodyS">'+ic(STYLES[S.wakeStyle][2],'s16')+STYLES[S.wakeStyle][0]+'</div></div>'+
+  '<div style="padding:16px 24px 32px;display:flex;flex-direction:column;gap:12px"><button class="btn awake" data-go="arrived" data-replace="1">I’m awake</button><button class="btn snooze" data-act="snooze">Snooze 1 min</button></div>'+toastHtml();
+},{cls:'alarm'});
+def('arrived','Arrived','Trip',function(){
+  var st=stop(S.dest);
+  var fb=[['early','Too early'],['right','Right time'],['late','Too late']];
+  return status()+'<div class="content" style="padding-top:24px">'+
+  '<div style="width:96px;height:96px;border-radius:999px;background:var(--successSoft);color:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto">'+ic('flag','s48')+'</div>'+
+  '<h1 class="display" style="text-align:center;margin:20px 0 4px">You made it</h1><p class="bodyL c2" style="text-align:center;margin:0 0 24px">'+st.name+' · 8:21 AM</p>'+
+  '<div class="grid3"><div class="tile"><span class="tl">Trip</span><span class="numM">12 min</span></div><div class="tile"><span class="tl">Distance</span><span class="numM">4.8 km</span></div><div class="tile"><span class="tl">Rang</span><span class="numM">2 min before</span></div></div>'+
+  '<div class="card" style="margin-top:16px"><div class="titleS">Did it wake you at the right time?</div><div class="chips" style="margin-top:12px;flex-wrap:wrap">'+
+  fb.map(function(f){return '<button class="chip'+(S.feedback===f[0]?' sel':'')+'" data-act="fb:'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div>'+
+  (S.feedback?'<p class="bodyS c2 fadein" style="margin:12px 0 0">Thanks. This helps us tune the alarm.</p>':'')+'</div>'+
+  '<div class="sec" style="margin-top:16px"><button class="row" data-act="saveArrived"><span class="lead" style="color:'+(S.savedArrived?'var(--starOn)':'var(--textSecondary)')+'">'+ic(S.savedArrived?'starF':'star')+'</span><span class="tx"><span class="t1">'+(S.savedArrived?'Saved to favourites':'Save '+st.name+' to favourites')+'</span></span></button>'+
+  '<button class="row" data-act="toast:Trip log ready to share"><span class="lead">'+ic('share')+'</span><span class="tx"><span class="t1">Share trip log</span><span class="t2">Helps us tune when the alarm rings</span></span></button></div></div>'+
+  '<div class="footer"><button class="btn L primary" data-go="map" data-replace="1">Done</button></div>'+toastHtml();
+});
+
+def('saved','Saved','Saved',function(){
+  if(S.savedEmpty||!S.favs.length) return SCREENS['saved-empty'].render();
+  var favs=S.favs.map(stop);
+  return status()+'<div class="content"><div class="large" style="display:flex;justify-content:space-between;align-items:center"><h1 class="display m0">Saved</h1><button class="btn S ghost" data-act="edit">'+(S.savedEdit?'Done':'Edit')+'</button></div>'+
+  '<div class="sh" style="padding-top:0">Favourites<span class="bodyS c3">'+favs.length+' of 5</span></div><div class="sec">'+
+  favs.map(function(f){return S.savedEdit?
+    '<div class="row">'+kind(f.kind)+'<span class="tx"><span class="t1">'+f.name+'</span><span class="t2">'+mbs(f.badges)+'</span></span><button class="iconbtn" data-act="rm:'+f.id+'" aria-label="Remove '+f.name+'" style="color:var(--danger)">'+ic('trash','s20')+'</button><span class="c3">'+ic('drag')+'</span></div>':
+    '<button class="row" data-go="stop" data-dest="'+f.id+'">'+kind(f.kind)+'<span class="tx"><span class="t1">'+f.name+'</span><span class="t2">'+mbs(f.badges)+'<span>'+f.dist+'</span></span></span><span class="iconbtn c2">'+ic('more','s20')+'</span></button>';}).join('')+'</div>'+
+  '<div class="banner" style="margin-top:12px"><span class="cp">'+ic('star4','s20')+'</span><div class="bodyS c2" style="flex:1">'+favs.length+' of 5 favourites used. Pro keeps as many as you like.</div><button class="labelM cp" data-act="toast:Pro is not part of this prototype">Get Pro</button></div>'+
+  '<div class="sh">Recent<button class="labelM cp" data-act="toast:Recent stops cleared">Clear</button></div><div class="sec">'+stopRow(stop('pasing'),'')+stopRow(stop('isar'),'')+'</div></div>'+tabbar('saved')+toastHtml();
+},{tab:'saved'});
+def('saved-empty','Saved (empty)','Saved',function(){
+  return status()+'<div class="content" style="display:flex;flex-direction:column"><div class="large"><h1 class="display m0">Saved</h1></div>'+
+  '<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:320px;margin:0 auto">'+
+  '<div style="width:88px;height:88px;border-radius:999px;background:var(--fill);color:var(--textSecondary);display:flex;align-items:center;justify-content:center">'+ic('star','s48')+'</div>'+
+  '<h2 class="titleM" style="margin:20px 0 6px">Nothing saved yet</h2><p class="bodyM c2 m0">Stops you star and stops you ride to show up here, one tap away.</p>'+
+  '<button class="btn M primary" style="margin-top:20px;width:auto;padding:0 24px" data-tab="map">Find a stop</button></div></div>'+tabbar('saved');
+},{tab:'saved'});
+
+var TRIPS=[['Today',[['hbf','7:58 → 8:21 am · 4.8 km','On time','ok']]],['Yesterday',[['mar','5:40 → 6:02 pm · 6.1 km','On time','ok'],['pasing','8:05 → 8:19 am · 7.2 km','Ended','pri']]],['Mon, 7 Dec',[['karl','6:12 → 6:30 pm · 3.4 km','Too early','warn'],['hbf','7:55 → 8:20 am · 4.9 km','Demo','acc']]]];
+def('activity','Activity','Activity',function(){
+  var f=[['all','All'],['woke','Woke me'],['ended','Ended'],['problems','Problems'],['demo','Demo']];
+  return status()+'<div class="content"><div class="large"><h1 class="display m0">Activity</h1></div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><button class="iconbtn c3" aria-label="Previous month" data-act="toast:November 2026">'+ic('chevL')+'</button><span class="titleS">December 2026</span><button class="iconbtn c3" aria-label="Next month" disabled>'+ic('chevR')+'</button></div>'+
+  '<div class="grid2"><div class="tile"><span class="tl">Trips'+ic('route','s20')+'</span><span class="numL">14</span></div><div class="tile"><span class="tl">Distance'+ic('ruler','s20')+'</span><span class="numL">63<span class="unit">km</span></span></div>'+
+  '<div class="tile"><span class="tl">Woke you on time'+ic('alarm','s20')+'</span><span class="numL">93%</span><span class="bodyS c2">13 of 14 trips</span></div><div class="tile"><span class="tl">Time on board'+ic('clock','s20')+'</span><span class="numL">5<span class="unit">h</span> 12<span class="unit">min</span></span></div></div>'+
+  '<div class="chips" style="margin:16px 0 4px">'+f.map(function(x){return '<button class="chip'+(S.activityFilter===x[0]?' sel':'')+'" data-act="af:'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>'+
+  TRIPS.map(function(g){return '<div class="sh">'+g[0]+'</div><div class="stack">'+g[1].map(function(t){var st=stop(t[0]);return '<button class="row sec" data-go="trip-detail" data-dest="'+st.id+'">'+kind(st.kind)+'<span class="tx"><span class="t1">'+st.name+'</span><span class="t2" style="flex-wrap:nowrap;white-space:nowrap;overflow:hidden">'+t[1]+'</span></span><span class="badge '+t[3]+'" style="align-self:flex-start">'+t[2]+'</span></button>';}).join('')+'</div>';}).join('')+
+  '<p class="bodyS c3" style="text-align:center;margin:24px 0">Your trip history stays on this phone.</p></div>'+tabbar('activity')+toastHtml();
+},{tab:'activity'});
+def('trip-detail','Trip detail','Activity',function(){
+  var st=stop(S.dest);
+  var kv=[['Started','7:58 am'],['Arrived','8:21 am'],['Time on board','23 min'],['Distance','4.8 km'],['Alarm','Rang 2 min before'],['Wake me','2 min before · Normal'],['How to wake you',STYLES[S.wakeStyle][0]],['Your feedback','Right time']];
+  return status()+topbar('Trip','activity','<button class="iconbtn" aria-label="Share" data-act="toast:Trip log ready to share">'+ic('share')+'</button>')+'<div class="content">'+
+  '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">'+kind(st.kind,true)+'<div><div class="titleL">'+st.name+'</div><div class="bodyM c2">Today · 7:58 → 8:21 am</div></div></div>'+
+  sketch()+'<div style="display:flex;gap:16px;margin:8px 4px 0" class="bodyS c2"><span>● Your way</span><span style="color:var(--accentInk)">● Rang here</span><span style="color:var(--kTrain)">● Stop</span></div>'+
+  '<div class="sec" style="margin-top:16px">'+kv.map(function(r){return '<div class="row noicon"><span class="tx"><span class="t1 c2" style="color:var(--textSecondary)">'+r[0]+'</span></span><span class="tr" style="color:var(--text)">'+r[1]+'</span></div>';}).join('')+'</div>'+
+  '<div class="stack" style="margin-top:16px"><button class="btn M tonal" data-go="stop" data-dest="'+st.id+'">'+ic('alarm','s20')+'Ride here again</button><button class="btn M ghost" style="color:var(--danger)" data-act="toast:Trip deleted">Delete trip</button></div></div>';
+});
+
+def('account','Account','Account',function(){
+  var card=S.user?
+   '<div class="card" style="display:flex;gap:16px;align-items:center"><span class="avatar">A</span><div style="flex:1"><div class="titleS">Alex Student</div><div class="bodyS c2">alex@uni.example</div></div><span class="badge pri">Free</span></div>':
+   '<div class="card"><div style="display:flex;gap:16px;align-items:center"><span class="avatar" style="background:var(--fill);color:var(--textSecondary)">'+ic('user','s32')+'</span><div><div class="titleS">Guest</div><div class="bodyS c2">Free plan</div></div></div>'+
+   '<p class="bodyM c2">Create a free account so codes and gifts stay yours.</p><div class="stack"><button class="btn M primary" data-go="sign-up">Create account</button><button class="btn M outline" data-go="sign-in">Sign in</button></div></div>';
+  return status()+'<div class="content"><div class="large"><h1 class="display m0">Account</h1></div>'+card+
+  '<div class="sh">Plan</div><div class="sec"><button class="row" data-act="toast:Pro is not part of this prototype"><span class="lead cp">'+ic('star4')+'</span><span class="tx"><span class="t1">StopWake Pro</span><span class="t2" style="white-space:normal">Heavy sleeper alarm, unlimited favourites and offline maps.</span></span><span class="chev">'+ic('chevR','s20')+'</span></button>'+
+  '<button class="row" data-act="toast:Redeem is not part of this prototype"><span class="lead">'+ic('plus')+'</span><span class="tx"><span class="t1">Redeem a code</span></span><span class="chev">'+ic('chevR','s20')+'</span></button></div>'+
+  '<div class="sh">App</div><div class="sec"><button class="row" data-go="settings"><span class="lead">'+ic('gear')+'</span><span class="tx"><span class="t1">Settings</span></span><span class="chev">'+ic('chevR','s20')+'</span></button>'+
+  '<button class="row" data-go="setup"><span class="lead">'+ic('shield')+'</span><span class="tx"><span class="t1">Permissions and test alarm</span></span><span class="chev">'+ic('chevR','s20')+'</span></button>'+
+  '<button class="row" data-go="help"><span class="lead">'+ic('help')+'</span><span class="tx"><span class="t1">Help & support</span></span><span class="chev">'+ic('chevR','s20')+'</span></button></div>'+
+  (S.user?'<div style="margin-top:16px"><button class="btn M ghost" style="color:var(--danger)" data-act="signout">Sign out</button></div>':'')+
+  '</div>'+tabbar('account')+toastHtml();
+},{tab:'account'});
+function authForm(title,body,fields,submit,alt,altGo,note){
+  return status()+topbar('','account')+'<div class="content"><h1 class="titleL" style="margin:8px 0 6px">'+title+'</h1><p class="bodyM c2" style="margin:0 0 24px">'+body+'</p>'+
+  '<form class="stack" data-form="1" onsubmit="return false">'+fields.map(function(f){return '<div class="field"><label for="f-'+f[0]+'">'+f[1]+'</label><input id="f-'+f[0]+'" type="'+f[2]+'" placeholder="'+f[3]+'" autocomplete="off"></div>';}).join('')+'</form>'+
+  (note?'<p class="bodyS c3" style="margin:12px 0 0">'+note+'</p>':'')+
+  '<div class="stack" style="margin-top:24px"><button class="btn L primary" data-act="signin">'+submit+'</button><button class="btn M ghost" data-go="'+altGo+'" data-replace="1">'+alt+'</button></div></div>';
+}
+def('sign-in','Sign in','Account',function(){
+  return authForm('Sign in','Get your plan back on this phone.',[['email','Email','email','you@example.com'],['pw','Password','password','Your password']],'Sign in','Create an account instead','sign-up')+'';
+});
+def('sign-up','Create account','Account',function(){
+  return authForm('Create your account','Free. Your plan, gifts and codes come with you to any phone.',[['name','Name','text','Your name'],['email','Email','email','you@example.com'],['pw','Password','password','At least 8 characters']],'Create account','Sign in instead','sign-in','Favourites and trip history stay on this phone.');
+});
+
+function navRow(icon,t,sub,go,right){return '<button class="row" '+(go?'data-go="'+go+'"':'')+'><span class="lead">'+ic(icon)+'</span><span class="tx"><span class="t1">'+t+'</span>'+(sub?'<span class="t2">'+sub+'</span>':'')+'</span>'+(right||'')+'<span class="chev">'+ic('chevR','s20')+'</span></button>';}
+def('settings','Settings','Settings',function(){
+  var ln=LANGS.filter(function(l){return l[0]===S.lang;})[0][1];
+  return status()+topbar('Settings','account')+'<div class="content">'+
+  '<div class="sh" style="padding-top:4px">General</div><div class="sec">'+navRow('translate','Language',ln,'language')+
+  '<div class="row"><span class="lead">'+ic('ruler')+'</span><span class="tx"><span class="t1">Distance units</span></span><div class="seg" style="width:150px;height:36px"><button class="'+(S.units==='km'?'on':'')+'" data-act="units:km" style="font-size:13px">km</button><button class="'+(S.units==='mi'?'on':'')+'" data-act="units:mi" style="font-size:13px">mi</button></div></div>'+
+  '<div class="row" style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;gap:16px;align-items:center"><span class="lead">'+ic('moon')+'</span><span class="t1">Appearance</span></div>'+
+  '<div class="seg">'+[['system','System'],['light','Light'],['dark','Dark']].map(function(a){return '<button class="'+(S.appearance===a[0]?'on':'')+'" data-act="appear:'+a[0]+'">'+a[1]+'</button>';}).join('')+'</div></div></div>'+
+  '<div class="sh">Alarm</div><div class="sec">'+navRow('alarm','Alarm defaults',STRENGTHS[S.strength][0]+' · '+S.minutes+' min / '+S.meters+' m','alarm-defaults')+navRow('shield','Permissions and test alarm','Check everything StopWake needs','setup')+'</div>'+
+  '<div class="sh">Maps and stops</div><div class="sec">'+navRow('globe','Countries','Download the stops of more countries.','countries')+navRow('download','Offline map','Not saved','offline')+'</div>'+
+  '<div class="sh">Support</div><div class="sec">'+navRow('help','Help & support','','help')+navRow('doc','Legal','Privacy policy, terms of use','legal')+navRow('info','About StopWake','Version 1.0.0','about')+'</div>'+
+  '<p class="bodyS c3" style="text-align:center;margin:20px 0 0">StopWake 1.0 · A GPS alarm for public transport.</p></div>';
+});
+def('language','Language','Settings',function(){
+  return status()+topbar('Language','settings')+'<div class="content"><p class="bodyM c2" style="margin:4px 4px 12px">Changes the language of the app</p><div class="sec">'+
+  LANGS.map(function(l){return '<button class="row noicon" data-act="lang:'+l[0]+'"><span class="tx"><span class="t1"'+(l[0]==='ar'?' dir="rtl" style="text-align:left"':'')+'>'+l[1]+'</span><span class="t2">'+LANG_EN[l[0]]+'</span></span><span class="radio'+(S.lang===l[0]?' on':'')+'"></span></button>';}).join('')+'</div></div>';
+});
+def('alarm-defaults','Alarm defaults','Settings',function(){
+  return status()+topbar('Alarm defaults','settings')+'<div class="content">'+
+  '<div class="sh" style="padding-top:4px">Wake me by default</div><div class="sec">'+
+  '<div class="row noicon"><span class="tx"><span class="t1">Trains and S-Bahn</span><span class="t2">2 min before</span></span><span class="chev">'+ic('chevR','s20')+'</span></div>'+
+  '<div class="row noicon"><span class="tx"><span class="t1">Bus, tram and U-Bahn</span><span class="t2">'+S.meters+' m before</span></span><span class="chev">'+ic('chevR','s20')+'</span></div></div>'+
+  '<div class="sh">How to wake you</div><div class="sec">'+Object.keys(STYLES).map(function(k){var v=STYLES[k];return '<button class="row" data-act="style:'+k+'"><span class="lead">'+ic(v[2])+'</span><span class="tx"><span class="t1">'+v[0]+'</span><span class="t2" style="white-space:normal">'+v[1]+'</span></span><span class="radio'+(S.wakeStyle===k?' on':'')+'"></span></button>';}).join('')+'</div>'+
+  '<div class="sh">Volume</div><div class="sec">'+Object.keys(STRENGTHS).map(function(k){var v=STRENGTHS[k];return '<button class="row noicon" data-act="strength:'+k+'"><span class="tx"><span class="t1">'+v[0]+(k==='heavy'?' <span class="badge acc" style="height:18px;padding:0 6px">Pro</span>':'')+'</span><span class="t2" style="white-space:normal">'+v[1]+'</span></span><span class="radio'+(S.strength===k?' on':'')+'"></span></button>';}).join('')+'</div>'+
+  '<div class="sh">Alarm sound</div><div class="sec"><div class="row"><span class="lead">'+ic('volume')+'</span><span class="tx"><span class="t1">Test alarm</span><span class="t2">Plays your alarm for 5 seconds</span></span><button class="btn S outline" data-act="toast:Playing test alarm…">Play</button></div></div>'+
+  '<p class="bodyS c3" style="margin:12px 16px">Every stop starts with these. You can change them before each trip.</p></div>'+toastHtml();
+});
+def('countries','Countries','Settings',function(){
+  var eu=[['Germany','Built in',''],['Austria','48,210 stops · 6.1 MB','ok'],['Switzerland','Download · 7.4 MB',''],['Netherlands','Download · 5.2 MB',''],['France','Download · 21 MB',''],['United Kingdom','Download · 18 MB','']];
+  return status()+topbar('Countries','settings')+'<div class="content"><p class="bodyM c2" style="margin:4px 4px 0">Germany is built in. Download the stops of other countries to find them and to use them without internet.</p>'+
+  '<div class="sh">Europe</div><div class="sec">'+eu.map(function(c){return '<div class="row noicon"><span class="tx"><span class="t1">'+c[0]+'</span><span class="t2">'+c[1]+'</span></span>'+(c[1].indexOf('Download')===0?'<button class="iconbtn cp" aria-label="Download '+c[0]+'" data-act="toast:Downloading stops for '+c[0]+'…">'+ic('download')+'</button>':c[2]?'<span class="badge ok">Installed</span>':'<span class="badge pri">Built in</span>')+'</div>';}).join('')+'</div>'+
+  '<div class="sh">Americas</div><div class="sec"><div class="row noicon"><span class="tx"><span class="t1">USA: Northeast</span><span class="t2">Download · 14 MB</span></span>'+ic('download')+'</div><div class="row noicon"><span class="tx"><span class="t1">Canada</span><span class="t2">Coming soon</span></span></div></div>'+
+  '<p class="bodyS c3" style="margin:12px 16px">Stops outside Germany: © OpenStreetMap contributors (ODbL), updated monthly.</p></div>'+toastHtml();
+});
+def('offline','Offline map','Settings',function(){
+  return status()+topbar('Offline map','settings')+'<div class="content"><div class="card"><div class="titleS">Offline map</div><p class="bodyM c2">Save the map around you to see it without internet, for example in underground stations. Stops and the alarm work offline anyway.</p><button class="btn M tonal" data-act="toast:Downloading 12%…">'+ic('download','s20')+'Save the map around me (30 km)</button></div></div>'+toastHtml();
+});
+def('help','Help & support','Settings',function(){
+  return status()+topbar('Help & support','settings')+'<div class="content"><div class="sh" style="padding-top:4px">Something went wrong</div><div class="sec">'+navRow('bell','Alarm didn’t ring?','')+navRow('battery','My phone stopped the trip','')+navRow('target','GPS is inaccurate','')+'</div>'+
+  '<div class="sh">How it works</div><div class="sec">'+navRow('clock','Time or distance?','')+navRow('lock','Does it ring on silent?','')+'</div>'+
+  '<div class="sh">Contact</div><div class="sec">'+navRow('mail','Write to us','support@stopwake.app')+'</div></div>';
+});
+def('legal','Legal','Settings',function(){
+  return status()+topbar('Legal','settings')+'<div class="content"><div class="card"><div class="titleS">Your privacy in short</div><ul class="bodyM c2" style="padding-left:20px;margin:8px 0 0"><li>Your location stays on this phone. StopWake uses it only while a trip is running.</li><li>Favourites and trip history stay on this phone too.</li><li>Your account keeps only your ID, your email, your plan, gifts and codes.</li><li>Free with ads; personalised ads only with your consent.</li></ul></div>'+
+  '<div class="sec" style="margin-top:16px">'+navRow('shield','Privacy policy','')+navRow('doc','Terms of use','')+navRow('doc','Open-source licences','')+navRow('trash','Delete your account and data','')+'</div></div>';
+});
+def('about','About StopWake','Settings',function(){
+  return status()+topbar('About StopWake','settings')+'<div class="content" style="text-align:center"><div style="width:88px;height:88px;border-radius:22px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin:16px auto 12px">'+ic('alarm','s48')+'</div>'+
+  '<div class="titleL">StopWake</div><p class="bodyM c2">A GPS alarm for public transport.<br>Version 1.0.0 (100)</p><div class="sec" style="text-align:left;margin-top:16px"><div class="row noicon"><span class="tx"><span class="t1">Map</span><span class="t2">© OpenStreetMap contributors, OpenFreeMap, OpenMapTiles</span></span></div><div class="row noicon"><span class="tx"><span class="t1">Stops in Germany</span><span class="t2">DB InfraGO (CC BY 4.0)</span></span></div></div></div>';
+});
+
+/* ---------- router ---------- */
+var phone=document.getElementById('phone');
+var stack=[];
+var DEFAULT='onboarding-1';
+function parse(){
+  var h=location.hash.replace(/^#\/?/,''); var q=''; var i=h.indexOf('?'); if(i>=0){q=h.slice(i+1);h=h.slice(0,i);}
+  var params={}; q.split('&').forEach(function(kv){if(!kv)return;var p=kv.split('=');params[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||'');});
+  return {id:SCREENS[h]?h:DEFAULT,params:params};
+}
+var bare=false;
+function render(dir){
+  var r=parse(), sc=SCREENS[r.id];
+  bare = r.params.frame==='0';
+  document.body.classList.toggle('bare',bare);
+  if(r.params.theme==='dark'||r.params.theme==='light') setTheme(r.params.theme,true);
+  if(r.params.dest&&STOPS.some(function(s){return s.id===r.params.dest;})) S.dest=r.params.dest;
+  if(r.params.state==='empty') S.savedEmpty=true;
+  phone.innerHTML='<div class="scr '+(sc.cls||'')+(dir?' enter-'+dir:'')+'" data-screen="'+sc.id+'">'+sc.render()+'</div>';
+  if(sc.after) sc.after();
+  document.title='StopWake Prototype';
+  var cur=document.getElementById('cur'); if(cur) cur.textContent='#/'+sc.id;
+  Array.prototype.forEach.call(document.querySelectorAll('.panel a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#/'+sc.id);});
+  syncPanels();
+}
+function refresh(){var y=0,c=phone.querySelector('.content, .sc');if(c)y=c.scrollTop;render();var c2=phone.querySelector('.content, .sc');if(c2)c2.scrollTop=y;}
+var pendingDir=null;
+function go(id,opts){
+  opts=opts||{};
+  pendingDir=opts.dir||(SCREENS[id].tab&&SCREENS[parse().id].tab?'fade':(SCREENS[id].cls==='alarm'?'up':'fwd'));
+  var target='#/'+id;
+  if(location.hash===target){render(pendingDir);pendingDir=null;return;}
+  if(opts.replace) location.replace(target); else location.hash=target;
+}
+function back(fallback){
+  if(stack.length>1&&(!fallback||stack[stack.length-2]===fallback)){pendingDir='back';history.back();}
+  else go(fallback||'map',{dir:'back',replace:true});
+}
+window.addEventListener('hashchange',function(){
+  var id=parse().id;
+  if(stack.length>1&&stack[stack.length-2]===id){stack.pop();}
+  else stack.push(id);
+  render(pendingDir||'fade'); pendingDir=null;
+  document.body.classList.remove('menu-open');
+});
+
+/* ---------- interactions ---------- */
+function toast(t){S.toast=t;refresh();setTimeout(function(){var el=phone.querySelector('.toast');if(el)el.remove();},2600);}
+phone.addEventListener('click',function(e){
+  var el=e.target.closest('[data-go],[data-back],[data-tab],[data-act]'); if(!el||el.disabled)return;
+  if(el.hasAttribute('data-dest')) S.dest=el.getAttribute('data-dest');
+  if(el.hasAttribute('data-tab')){var t=el.getAttribute('data-tab'); if(t==='saved'&&S.savedEdit)S.savedEdit=false; go(t,{dir:'fade'});return;}
+  if(el.hasAttribute('data-back')){back(el.getAttribute('data-back'));return;}
+  if(el.hasAttribute('data-go')){var id=el.getAttribute('data-go');
+    if(id==='stop'){S.fav=S.favs.indexOf(S.dest)>=0;S.optionsOpen=false;}
+    if(id==='trip'){S.feedback=null;S.savedArrived=S.favs.indexOf(S.dest)>=0;}
+    go(id,{replace:el.getAttribute('data-replace')==='1'});return;}
+  var a=el.getAttribute('data-act').split(':'), k=a[0], v=a.slice(1).join(':');
+  switch(k){
+    case 'allow': S.setup[v]=true; refresh(); break;
+    case 'toast': toast(v); break;
+    case 'type': S.query=v; refresh(); break;
+    case 'fav': S.fav=!S.fav; if(S.fav&&S.favs.indexOf(S.dest)<0)S.favs.push(S.dest); if(!S.fav)S.favs=S.favs.filter(function(x){return x!==S.dest;}); S.savedEmpty=false; toast(S.fav?'Saved to favourites':'Removed from favourites'); break;
+    case 'by': S.wakeBy=v; refresh(); break;
+    case 'min': S.minutes=+v; refresh(); break;
+    case 'm': S.meters=+v; refresh(); break;
+    case 'options': S.optionsOpen=!S.optionsOpen; refresh(); break;
+    case 'style': S.wakeStyle=v; refresh(); break;
+    case 'strength': S.strength=v; refresh(); break;
+    case 'snooze': toast('Snoozed · rings again in 1 min'); setTimeout(function(){ if(parse().id==='alarm') refresh(); },1200); break;
+    case 'fb': S.feedback=v; refresh(); break;
+    case 'saveArrived': S.savedArrived=!S.savedArrived; if(S.savedArrived&&S.favs.indexOf(S.dest)<0)S.favs.push(S.dest); refresh(); break;
+    case 'edit': S.savedEdit=!S.savedEdit; refresh(); break;
+    case 'rm': S.favs=S.favs.filter(function(x){return x!==v;}); if(!S.favs.length)S.savedEdit=false; toast('Removed '+stop(v).name); break;
+    case 'af': S.activityFilter=v; refresh(); break;
+    case 'units': S.units=v; refresh(); break;
+    case 'lang': S.lang=v; refresh(); break;
+    case 'appear': S.appearance=v; setTheme(v); refresh(); break;
+    case 'signin': S.user=true; go('account',{replace:true,dir:'back'}); break;
+    case 'signout': S.user=null; refresh(); break;
+  }
+});
+phone.addEventListener('input',function(e){
+  if(e.target.id==='q'){S.query=e.target.value; var pos=e.target.selectionStart; refresh(); var q=document.getElementById('q'); if(q){q.focus();try{q.setSelectionRange(pos,pos);}catch(_){}}}
+});
+
+/* ---------- chrome ---------- */
+function setTheme(t,silent){
+  var root=document.documentElement;
+  if(t==='system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',t);
+  S.appearance=t;
+  try{localStorage.setItem('sw-theme',t);}catch(_){}
+  syncPanels();
+}
+function syncPanels(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'),function(b){b.classList.toggle('on',b.getAttribute('data-theme-set')===S.appearance);});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-saved-set]'),function(b){b.classList.toggle('on',(b.getAttribute('data-saved-set')==='empty')===S.savedEmpty);});
+}
+document.getElementById('themeTgl').addEventListener('click',function(e){var b=e.target.closest('button');if(b){setTheme(b.getAttribute('data-theme-set'));refresh();}});
+document.getElementById('savedTgl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.savedEmpty=b.getAttribute('data-saved-set')==='empty';if(!S.savedEmpty&&!S.favs.length)S.favs=['hbf','mar','karl','sendl'];syncPanels();go('saved',{dir:'fade'});});
+document.getElementById('reset').addEventListener('click',function(){S=freshState();setTheme('system');stack=[];go(DEFAULT,{dir:'fade'});});
+document.getElementById('fab').addEventListener('click',function(){document.body.classList.toggle('menu-open');});
+var groups={};Object.keys(SCREENS).forEach(function(id){var g=SCREENS[id].group;(groups[g]=groups[g]||[]).push(id);});
+document.getElementById('screenlist').innerHTML=Object.keys(groups).map(function(g){return '<div style="margin-top:6px;font-weight:600;font-size:12px;color:var(--textSecondary)">'+g+'</div>'+groups[g].map(function(id){return '<a href="#/'+id+'">'+SCREENS[id].title+' <span style="opacity:.55">#/'+id+'</span></a>';}).join('');}).join('');
+function fit(){
+  var pw=document.getElementById('pw'); if(bare||window.innerWidth<=600){pw.style.zoom='';return;}
+  pw.style.zoom=String(Math.min(1,(window.innerHeight-32)/884));
+}
+window.addEventListener('resize',fit);
+try{var saved=localStorage.getItem('sw-theme'); if(saved) setTheme(saved);}catch(_){}
+stack=[parse().id];
+render('fade'); fit();
+window.__SW={go:go,screens:Object.keys(SCREENS),state:function(){return S;}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><clipPath id="c1"><rect x="0" y="96" width="390" height="748"/></clipPath><clipPath id="c2"><rect x="16" y="206" width="358" height="396"/></clipPath><clipPath id="c3"><rect x="16" y="648" width="358" height="132"/></clipPath><style>text{font-family:Inter,sans-serif}</style></defs><g id="countries"><rect width="390" height="844" fill="rgb(244, 246, 249)"/>
+<g data-name="scr"><rect x="0" y="0" width="390" height="844" rx="0" fill="rgb(244, 246, 249)"/></g>
+<text x="24.0" y="25.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">8:15</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="301.125" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"></path><circle cx="12" cy="19" r="1" fill="rgb(14, 23, 38)"></circle></svg>
+<text x="323.1" y="24.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">LTE</text>
+<svg viewBox="0 0 24 24" x="350" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><rect x="7" y="4" width="10" height="17" rx="2" fill="rgb(14, 23, 38)" stroke="none"></rect></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="16" y="56" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
+<text x="56.0" y="75.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">Countries</text>
+<g clip-path="url(#c1)"><text x="20.0" y="114.9" font-family="Inter" font-size="15" font-weight="400" letter-spacing="-0.1" fill="rgb(77, 91, 112)" xml:space="preserve">Germany is built in. Download the stops of other</text></g>
+<g clip-path="url(#c1)"><text x="20.0" y="134.9" font-family="Inter" font-size="15" font-weight="400" letter-spacing="-0.1" fill="rgb(77, 91, 112)" xml:space="preserve">countries to find them and to use them without</text></g>
+<g clip-path="url(#c1)"><text x="20.0" y="154.9" font-family="Inter" font-size="15" font-weight="400" letter-spacing="-0.1" fill="rgb(77, 91, 112)" xml:space="preserve">internet.</text></g>
+<g clip-path="url(#c1)"><text x="32.0" y="193.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Europe</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="206" width="358" height="396" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c2)"><text x="32.0" y="234.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Germany</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="255.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Built in</text></g>
+<g clip-path="url(#c2)"><g data-name="badge"><rect x="298.53125" y="227" width="59.46875" height="24" rx="12" fill="rgb(233, 234, 254)"/></g></g>
+<g clip-path="url(#c2)"><text x="308.5" y="243.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(47, 51, 184)" xml:space="preserve">Built in</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="272" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="300.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Austria</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="321.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">48,210 stops · 6.1 MB</text></g>
+<g clip-path="url(#c2)"><g data-name="badge"><rect x="288.6875" y="293" width="69.3125" height="24" rx="12" fill="rgb(231, 245, 236)"/></g></g>
+<g clip-path="url(#c2)"><text x="298.7" y="309.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(15, 95, 44)" xml:space="preserve">Installed</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="338" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="366.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Switzerland</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="387.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Download · 7.4 MB</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="326" y="359" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></g>
+<g clip-path="url(#c2)"><rect x="32" y="404" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="432.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Netherlands</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="453.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Download · 5.2 MB</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="326" y="425" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></g>
+<g clip-path="url(#c2)"><rect x="32" y="470" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="498.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">France</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="519.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Download · 21 MB</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="326" y="491" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></g>
+<g clip-path="url(#c2)"><rect x="32" y="536" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="564.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">United Kingdom</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="585.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Download · 18 MB</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="326" y="557" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></g>
+<g clip-path="url(#c1)"><text x="32.0" y="635.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Americas</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="648" width="358" height="132" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c3)"><text x="32.0" y="676.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">USA: Northeast</text></g>
+<g clip-path="url(#c3)"><text x="32.0" y="697.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Download · 14 MB</text></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="334" y="669" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></g>
+<g clip-path="url(#c3)"><rect x="32" y="714" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c3)"><text x="32.0" y="742.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Canada</text></g>
+<g clip-path="url(#c3)"><text x="32.0" y="763.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Coming soon</text></g>
+<g clip-path="url(#c1)"><text x="32.0" y="805.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(100, 111, 130)" xml:space="preserve">Stops outside Germany: © OpenStreetMap</text></g>
+<g clip-path="url(#c1)"><text x="32.0" y="823.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(100, 111, 130)" xml:space="preserve">contributors (ODbL), updated monthly.</text></g></g></svg>

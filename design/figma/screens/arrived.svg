@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><clipPath id="c1"><rect x="0" y="40" width="390" height="715"/></clipPath><clipPath id="c2"><rect x="32" y="435" width="326" height="38"/></clipPath><clipPath id="c3"><rect x="16" y="505" width="358" height="122"/></clipPath><style>text{font-family:Inter,sans-serif}</style></defs><g id="arrived"><rect width="390" height="844" fill="rgb(244, 246, 249)"/>
+<g data-name="scr"><rect x="0" y="0" width="390" height="844" rx="0" fill="rgb(244, 246, 249)"/></g>
+<text x="24.0" y="25.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">8:15</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="301.125" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"></path><circle cx="12" cy="19" r="1" fill="rgb(14, 23, 38)"></circle></svg>
+<text x="323.1" y="24.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">LTE</text>
+<svg viewBox="0 0 24 24" x="350" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><rect x="7" y="4" width="10" height="17" rx="2" fill="rgb(14, 23, 38)" stroke="none"></rect></svg>
+<g clip-path="url(#c1)"><g data-name="div"><rect x="147" y="64" width="96" height="96" rx="48" fill="rgb(231, 245, 236)"/></g></g>
+<g clip-path="url(#c1)"><svg viewBox="0 0 24 24" aria-hidden="true" x="171" y="88" width="48" height="48" fill="none" stroke="rgb(22, 128, 60)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(22, 128, 60)"><path d="M6 21V4M6 4h11l-2 4 2 4H6"></path></svg></g>
+<g clip-path="url(#c1)"><text x="107.8" y="210.0" font-family="Inter" font-size="32" font-weight="700" letter-spacing="-0.7" fill="rgb(14, 23, 38)" xml:space="preserve">You made it</text></g>
+<g clip-path="url(#c1)"><text x="108.5" y="238.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">München Hbf · 8:21 AM</text></g>
+<g clip-path="url(#c1)"><g data-name="tile"><rect x="16" y="268" width="112.65625" height="101" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c1)"><text x="32.0" y="297.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Trip</text></g>
+<g clip-path="url(#c1)"><text x="32.0" y="324.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">12 min</text></g>
+<g clip-path="url(#c1)"><g data-name="tile"><rect x="138.65625" y="268" width="112.671875" height="101" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c1)"><text x="154.7" y="297.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Distance</text></g>
+<g clip-path="url(#c1)"><text x="154.7" y="324.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">4.8 km</text></g>
+<g clip-path="url(#c1)"><g data-name="tile"><rect x="261.328125" y="268" width="112.65625" height="101" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c1)"><text x="277.3" y="297.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Rang</text></g>
+<g clip-path="url(#c1)"><text x="277.3" y="324.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">2 min</text></g>
+<g clip-path="url(#c1)"><text x="277.3" y="348.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">before</text></g>
+<g clip-path="url(#c1)"><g data-name="card"><rect x="16" y="385" width="358" height="104" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c1)"><text x="32.0" y="418.1" font-family="Inter" font-size="17" font-weight="600" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Did it wake you at the right time?</text></g>
+<g clip-path="url(#c2)"><g data-name="chip"><rect x="32" y="435" width="94.984375" height="36" rx="18" fill="rgb(237, 240, 244)"/></g></g>
+<g clip-path="url(#c2)"><text x="48.0" y="458.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">Too early</text></g>
+<g clip-path="url(#c2)"><g data-name="chip"><rect x="134.984375" y="435" width="100.09375" height="36" rx="18" fill="rgb(237, 240, 244)"/></g></g>
+<g clip-path="url(#c2)"><text x="151.0" y="458.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">Right time</text></g>
+<g clip-path="url(#c2)"><g data-name="chip"><rect x="243.078125" y="435" width="85.515625" height="36" rx="18" fill="rgb(237, 240, 244)"/></g></g>
+<g clip-path="url(#c2)"><text x="259.1" y="458.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">Too late</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="505" width="358" height="122" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="32" y="521" width="24" height="24" fill="none" stroke="rgb(77, 91, 112)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(77, 91, 112)"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></g>
+<g clip-path="url(#c3)"><text x="72.0" y="538.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Save München Hbf to favourites</text></g>
+<g clip-path="url(#c3)"><rect x="72" y="561" width="302" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="32" y="582" width="24" height="24" fill="none" stroke="rgb(77, 91, 112)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(77, 91, 112)"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg></g>
+<g clip-path="url(#c3)"><text x="72.0" y="589.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Share trip log</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="610.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Helps us tune when the alarm rings</text></g>
+<g data-name="footer"><rect x="0" y="755" width="390" height="89" rx="0" fill="rgb(244, 246, 249)"/></g>
+<g data-name="btn"><rect x="16" y="768" width="358" height="56" rx="12" fill="rgb(65, 70, 216)"/></g>
+<text x="175.1" y="801.8" font-family="Inter" font-size="16" font-weight="600" letter-spacing="-0.2" fill="rgb(255, 255, 255)" xml:space="preserve">Done</text></g></svg>

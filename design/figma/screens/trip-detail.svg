@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><clipPath id="c1"><rect x="0" y="96" width="390" height="748"/></clipPath><clipPath id="c2"><rect x="16" y="406" width="358" height="448"/></clipPath><style>text{font-family:Inter,sans-serif}</style></defs><g id="trip-detail"><rect width="390" height="844" fill="rgb(244, 246, 249)"/>
+<g data-name="scr"><rect x="0" y="0" width="390" height="844" rx="0" fill="rgb(244, 246, 249)"/></g>
+<text x="24.0" y="25.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">8:15</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="301.125" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"></path><circle cx="12" cy="19" r="1" fill="rgb(14, 23, 38)"></circle></svg>
+<text x="323.1" y="24.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">LTE</text>
+<svg viewBox="0 0 24 24" x="350" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><rect x="7" y="4" width="10" height="17" rx="2" fill="rgb(14, 23, 38)" stroke="none"></rect></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="16" y="56" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
+<text x="56.0" y="75.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">Trip</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="350" y="56" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>
+<g clip-path="url(#c1)"><g data-name="kind"><rect x="16" y="98" width="48" height="48" rx="24" fill="rgb(227, 0, 27)"/></g></g>
+<g clip-path="url(#c1)"><svg viewBox="0 0 24 24" aria-hidden="true" x="28" y="110" width="24" height="24" fill="none" stroke="rgb(255, 255, 255)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(255, 255, 255)"><rect x="6" y="3" width="12" height="14" rx="3"></rect><path d="M6 10h12M9 20l-2 2M15 20l2 2"></path><circle cx="9" cy="13.5" r=".9" fill="rgb(255, 255, 255)"></circle><circle cx="15" cy="13.5" r=".9" fill="rgb(255, 255, 255)"></circle></svg></g>
+<g clip-path="url(#c1)"><text x="80.0" y="120.9" font-family="Inter" font-size="26" font-weight="700" letter-spacing="-0.5" fill="rgb(14, 23, 38)" xml:space="preserve">München Hbf</text></g>
+<g clip-path="url(#c1)"><text x="80.0" y="142.9" font-family="Inter" font-size="15" font-weight="400" letter-spacing="-0.1" fill="rgb(77, 91, 112)" xml:space="preserve">Today · 7:58 → 8:21 am</text></g>
+<g clip-path="url(#c1)"><svg viewBox="0 0 358 200" width="358" height="200" xmlns="http://www.w3.org/2000/svg" x="16" y="164" color="rgb(14, 23, 38)"><circle cx="90" cy="110" r="46" fill="rgba(255,176,32,0.16)" stroke="#B87400" stroke-width="2"></circle><polyline points="300,60 270,70 240,82 210,90 180,96 150,104 120,108 92,110" fill="none" stroke="#4146D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="300" cy="60" r="6" fill="#FFFFFF" stroke="#4146D8" stroke-width="3"></circle><circle cx="90" cy="110" r="8" fill="#E3001B" stroke="#fff" stroke-width="2"></circle><circle cx="128" cy="107" r="5" fill="#FFB020" stroke="#8A5300" stroke-width="2"></circle></svg></g>
+<g clip-path="url(#c1)"><text x="20.0" y="385.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">● Your way</text></g>
+<g clip-path="url(#c1)"><text x="108.5" y="385.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(138, 83, 0)" xml:space="preserve">● Rang here</text></g>
+<g clip-path="url(#c1)"><text x="202.4" y="385.7" font-family="Inter" font-size="13" font-weight="400" fill="rgb(227, 0, 27)" xml:space="preserve">● Stop</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="406" width="358" height="448" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c2)"><text x="32.0" y="439.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Started</text></g>
+<g clip-path="url(#c2)"><text x="301.7" y="439.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">7:58 am</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="462" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="495.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Arrived</text></g>
+<g clip-path="url(#c2)"><text x="303.4" y="495.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">8:21 am</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="518" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="551.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Time on board</text></g>
+<g clip-path="url(#c2)"><text x="309.7" y="551.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">23 min</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="574" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="607.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Distance</text></g>
+<g clip-path="url(#c2)"><text x="310.0" y="607.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">4.8 km</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="630" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="663.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Alarm</text></g>
+<g clip-path="url(#c2)"><text x="228.3" y="663.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">Rang 2 min before</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="686" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="719.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Wake me</text></g>
+<g clip-path="url(#c2)"><text x="204.5" y="719.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">2 min before · Normal</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="742" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="775.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">How to wake you</text></g>
+<g clip-path="url(#c2)"><text x="232.4" y="775.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">Sound + vibration</text></g>
+<g clip-path="url(#c2)"><rect x="32" y="798" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="831.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(77, 91, 112)" xml:space="preserve">Your feedback</text></g>
+<g clip-path="url(#c2)"><text x="287.1" y="831.4" font-family="Inter" font-size="15" font-weight="400" fill="rgb(14, 23, 38)" xml:space="preserve">Right time</text></g></g></svg>

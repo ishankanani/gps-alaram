@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><clipPath id="c1"><rect x="0" y="96" width="390" height="748"/></clipPath><clipPath id="c2"><rect x="16" y="126" width="358" height="132"/></clipPath><clipPath id="c3"><rect x="16" y="304" width="358" height="234"/></clipPath><clipPath id="c4"><rect x="16" y="584" width="358" height="216"/></clipPath><clipPath id="c5"><rect x="32" y="728" width="288" height="22"/></clipPath><style>text{font-family:Inter,sans-serif}</style></defs><g id="alarm-defaults"><rect width="390" height="844" fill="rgb(244, 246, 249)"/>
+<g data-name="scr"><rect x="0" y="0" width="390" height="844" rx="0" fill="rgb(244, 246, 249)"/></g>
+<text x="24.0" y="25.0" font-family="Inter" font-size="14" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">8:15</text>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="301.125" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0"></path><circle cx="12" cy="19" r="1" fill="rgb(14, 23, 38)"></circle></svg>
+<text x="323.1" y="24.3" font-family="Inter" font-size="12" font-weight="600" fill="rgb(14, 23, 38)" xml:space="preserve">LTE</text>
+<svg viewBox="0 0 24 24" x="350" y="12" width="16" height="16" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><rect x="7" y="4" width="10" height="17" rx="2" fill="rgb(14, 23, 38)" stroke="none"></rect></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" x="16" y="56" width="24" height="24" fill="none" stroke="rgb(14, 23, 38)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(14, 23, 38)"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
+<text x="56.0" y="75.2" font-family="Inter" font-size="20" font-weight="600" letter-spacing="-0.3" fill="rgb(14, 23, 38)" xml:space="preserve">Alarm defaults</text>
+<g clip-path="url(#c1)"><text x="32.0" y="113.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Wake me by default</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="126" width="358" height="132" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c2)"><text x="32.0" y="154.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Trains and S-Bahn</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="175.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">2 min before</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="338" y="147" width="20" height="20" fill="none" stroke="rgb(100, 111, 130)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(100, 111, 130)"><path d="M9 5l7 7-7 7"></path></svg></g>
+<g clip-path="url(#c2)"><rect x="32" y="192" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c2)"><text x="32.0" y="220.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Bus, tram and U-Bahn</text></g>
+<g clip-path="url(#c2)"><text x="32.0" y="241.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">500 m before</text></g>
+<g clip-path="url(#c2)"><svg viewBox="0 0 24 24" aria-hidden="true" x="338" y="213" width="20" height="20" fill="none" stroke="rgb(100, 111, 130)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(100, 111, 130)"><path d="M9 5l7 7-7 7"></path></svg></g>
+<g clip-path="url(#c1)"><text x="32.0" y="291.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">How to wake you</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="304" width="358" height="234" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="32" y="325" width="24" height="24" fill="none" stroke="rgb(77, 91, 112)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(77, 91, 112)"><path d="M3 9h3l4-3v12l-4-3H3z"></path><path d="M14 9a4 4 0 010 6"></path><rect x="17" y="6" width="5" height="12" rx="1.5"></rect></svg></g>
+<g clip-path="url(#c3)"><text x="72.0" y="332.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Sound + vibration</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="353.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Rings and vibrates.</text></g>
+<g clip-path="url(#c3)"><g data-name="radio"><rect x="337" y="327" width="20" height="20" rx="10" fill="none" stroke="rgb(65, 70, 216)" stroke-width="2"/></g></g>
+<g clip-path="url(#c3)"><rect x="72" y="370" width="302" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="32" y="409" width="24" height="24" fill="none" stroke="rgb(77, 91, 112)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(77, 91, 112)"><rect x="8" y="4" width="8" height="16" rx="2"></rect><path d="M4 8v8M20 8v8M2 10v4M22 10v4"></path></svg></g>
+<g clip-path="url(#c3)"><text x="72.0" y="398.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Vibrate only</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="419.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Silent, with a strong repeating</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="437.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">vibration. Keep the phone in your</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="455.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">hand or pocket.</text></g>
+<g clip-path="url(#c3)"><g data-name="radio"><rect x="337" y="411" width="20" height="20" rx="10" fill="none" stroke="rgb(122, 133, 151)" stroke-width="2"/></g></g>
+<g clip-path="url(#c3)"><rect x="72" y="472" width="302" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c3)"><svg viewBox="0 0 24 24" aria-hidden="true" x="32" y="493" width="24" height="24" fill="none" stroke="rgb(77, 91, 112)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="rgb(77, 91, 112)"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"></path></svg></g>
+<g clip-path="url(#c3)"><text x="72.0" y="500.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Sound only</text></g>
+<g clip-path="url(#c3)"><text x="72.0" y="521.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Rings without vibrating.</text></g>
+<g clip-path="url(#c3)"><g data-name="radio"><rect x="337" y="495" width="20" height="20" rx="10" fill="none" stroke="rgb(122, 133, 151)" stroke-width="2"/></g></g>
+<g clip-path="url(#c1)"><text x="32.0" y="571.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Volume</text></g>
+<g clip-path="url(#c1)"><g data-name="sec"><rect x="16" y="584" width="358" height="216" rx="16" fill="rgb(255, 255, 255)"/></g></g>
+<g clip-path="url(#c4)"><text x="32.0" y="612.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Gentle</text></g>
+<g clip-path="url(#c4)"><text x="32.0" y="633.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Starts quiet and builds up.</text></g>
+<g clip-path="url(#c4)"><g data-name="radio"><rect x="337" y="607" width="20" height="20" rx="10" fill="none" stroke="rgb(122, 133, 151)" stroke-width="2"/></g></g>
+<g clip-path="url(#c4)"><rect x="32" y="650" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c4)"><text x="32.0" y="678.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Normal</text></g>
+<g clip-path="url(#c4)"><text x="32.0" y="699.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Starts medium and builds up to loud.</text></g>
+<g clip-path="url(#c4)"><g data-name="radio"><rect x="337" y="673" width="20" height="20" rx="10" fill="none" stroke="rgb(65, 70, 216)" stroke-width="2"/></g></g>
+<g clip-path="url(#c4)"><rect x="32" y="716" width="342" height="1" fill="rgb(227, 231, 237)"/></g>
+<g clip-path="url(#c4)"><text x="32.0" y="744.8" font-family="Inter" font-size="16" font-weight="400" letter-spacing="-0.2" fill="rgb(14, 23, 38)" xml:space="preserve">Heavy sleeper</text></g>
+<g clip-path="url(#c5)"><g data-name="badge"><rect x="142.4375" y="732" width="30.953125" height="18" rx="9" fill="rgb(255, 243, 214)"/></g></g>
+<g clip-path="url(#c5)"><text x="148.4" y="744.8" font-family="Inter" font-size="12" font-weight="600" letter-spacing="-0.2" fill="rgb(138, 83, 0)" xml:space="preserve">Pro</text></g>
+<g clip-path="url(#c4)"><text x="32.0" y="765.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">Full volume within seconds, strong</text></g>
+<g clip-path="url(#c4)"><text x="32.0" y="783.5" font-family="Inter" font-size="14" font-weight="400" fill="rgb(77, 91, 112)" xml:space="preserve">vibration and a flashing light.</text></g>
+<g clip-path="url(#c4)"><g data-name="radio"><rect x="337" y="748" width="20" height="20" rx="10" fill="none" stroke="rgb(122, 133, 151)" stroke-width="2"/></g></g>
+<g clip-path="url(#c1)"><text x="32.0" y="833.5" font-family="Inter" font-size="14" font-weight="600" fill="rgb(77, 91, 112)" xml:space="preserve">Alarm sound</text></g></g></svg>
